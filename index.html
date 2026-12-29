@@ -1,1 +1,171 @@
-# bioazerst
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Azerst — Bio</title>
+
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Bold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Black.woff2">
+
+<style>
+  @font-face{
+    font-family:"GFF-Latin-Bold";
+    src:url("https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Bold.woff2") format("woff2"),
+        url("https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Bold.woff") format("woff");
+    font-display:block; font-weight:700;
+  }
+  @font-face{
+    font-family:"GFF-Latin-Black";
+    src:url("https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Black.woff2") format("woff2"),
+        url("https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Black.woff") format("woff");
+    font-display:block; font-weight:900;
+  }
+
+  :root{
+    --font-heading:"GFF-Latin-Bold", "Arial Black", "Impact", sans-serif;
+    --font-black:"GFF-Latin-Black", "GFF-Latin-Bold", "Arial Black", sans-serif;
+    --font-body:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --red:#d93828;
+    --red-dark:#b52a1c;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --ink-3:#64748b;
+    --bg-main:#eef2f6;
+    --grid-color:rgba(0,0,0,0.07);
+  }
+
+  *,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{
+    min-height:100vh;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    min-height:100vh;
+    background-color:var(--bg-main);
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size:32px 32px;
+    background-position:center top;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    display:grid;
+    place-items:center;
+    padding:clamp(20px, 6vh, 60px) 18px;
+  }
+
+  img{ -webkit-user-drag:none; user-drag:none; max-width:100%; display:block; }
+
+  /* ============ CARD WRAPPER ============ */
+  .card-wrapper{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    z-index:1;
+  }
+  .card-wrapper::before{
+    content:"";
+    position:absolute;
+    inset:-60px;
+    background:
+      radial-gradient(ellipse at 25% 30%, rgba(255,122,92,0.55) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 70%, rgba(217,56,40,0.55) 0%, transparent 55%);
+    filter:blur(55px);
+    z-index:-1;
+    animation:pulseGlow 5s ease-in-out infinite alternate;
+    pointer-events:none;
+    border-radius:80px;
+  }
+  @keyframes pulseGlow{
+    0%{ transform:scale(0.96); opacity:0.55; }
+    100%{ transform:scale(1.04); opacity:0.95; }
+  }
+
+  /* ============ PROFILE CARD (trong suốt + vát 2 góc) ============ */
+  .profile-card{
+    --cut:24px;
+    position:relative;
+    width:100%;
+    aspect-ratio:3 / 4;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.28) 100%),
+      linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.5) 100%);
+    backdrop-filter:blur(40px) saturate(180%);
+    -webkit-backdrop-filter:blur(40px) saturate(180%);
+    clip-path:polygon(
+      var(--cut) 0,
+      100% 0,
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      0 100%,
+      0 var(--cut)
+    );
+    box-shadow:
+      0 1.5px 0 rgba(255,255,255,1) inset,
+      0 0 60px -20px rgba(255,255,255,0.6) inset,
+      0 -1px 0 rgba(255,255,255,0.4) inset;
+    overflow:hidden;
+    animation:rise .95s cubic-bezier(.2,.8,.2,1) both;
+    isolation:isolate;
+  }
+  .profile-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:8%; right:8%;
+    height:1.5px;
+    background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.95) 20%, rgba(255,255,255,1) 50%, rgba(255,255,255,0.95) 80%, transparent 100%);
+    z-index:6;
+    pointer-events:none;
+    filter:blur(0.3px);
+  }
+  .profile-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(115deg, transparent 0%, transparent 25%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.28) 58%, transparent 75%, transparent 100%);
+    pointer-events:none;
+    z-index:0;
+    animation:liquidSheen 9s ease-in-out infinite;
+    opacity:0.55;
+  }
+  @keyframes liquidSheen{
+    0%,100%{ transform:translateX(-30%) skewX(-8deg); opacity:0.35; }
+    50%    { transform:translateX(30%)  skewX(-8deg); opacity:0.75; }
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(30px) scale(.96); filter:blur(8px); }
+    to  { opacity:1; transform:translateY(0) scale(1);      filter:blur(0); }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:430px){
+    .profile-card{ --cut:20px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+    .profile-card::after{ opacity:0.25; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="card-wrapper">
+    <main class="profile-card"></main>
+  </div>
+
+</body>
+</html>
