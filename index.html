@@ -168,7 +168,6 @@
 
         /* ================= TOP CONTROLS ================= */
         .top-controls { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none; }
-        .top-right-group { display: inline-flex; align-items: center; gap: 7px; pointer-events: auto; }
         .volume-cluster {
             pointer-events: auto;
             display: inline-flex;
@@ -199,7 +198,6 @@
             flex-shrink: 0;
             transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
         }
-        .float-btn:hover { border-color: rgba(56, 189, 248, 0.45); }
         .float-btn:active { transform: scale(0.92); }
         .float-btn.admin-unlocked {
             border-color: rgba(56, 189, 248, 0.65);
@@ -283,14 +281,13 @@
         .profile-hero { padding: 4px 2px 0; text-align: left; }
         .avatar-box {
             position: relative;
-            width: max(122px, var(--frame-size));
-            height: max(122px, var(--frame-size));
+            width: 122px;
+            height: 122px;
             margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             --frame-size: 118px;
-            transition: width 0.14s ease, height 0.14s ease;
         }
         .avatar-fx-ring {
             position: absolute;
@@ -362,7 +359,7 @@
         }
         .avatar-frame-img.hidden { display: none; }
 
-        /* Style 1: Viền Mới */
+        /* Style 1: Viền Mới - Hiệu ứng động năng lượng + quỹ đạo hạt sáng + sóng lan tỏa */
         .avatar-box.fx-vien .avatar-fx-ring {
             background: conic-gradient(
                 from 0deg,
@@ -402,7 +399,7 @@
         .avatar-box.fx-vien .avatar-photo { border-color: rgba(186, 230, 253, 0.92); }
         .avatar-box.fx-vien .avatar-frame-img { animation: vienFrameDynamic 3.2s ease-in-out infinite; }
 
-        /* Style 2: Lửa Rồng */
+        /* Style 2: Lửa Rồng (Sắc nét, giảm chói) */
         .avatar-box.fx-fire .avatar-fx-ring {
             background: conic-gradient(
                 from 0deg,
@@ -476,7 +473,7 @@
 
         /* ================= PROFILE CONTENT ================= */
         .name-row {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
             font-size: 1.4rem;
@@ -498,7 +495,6 @@
         .verified-slot.use-fallback .verified-fallback-svg { display: block; }
 
         .badge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 9px; background: var(--glass-bg); border: 1px solid var(--glass-border); font-size: 0.82rem; margin-bottom: 10px; }
-        .badge-pill.hidden { display: none; }
         .badge-pill i { color: #e879f9; }
         .badge-pill .b-blue { color: #38bdf8; }
         .badge-pill .b-pink { color: #f472b6; }
@@ -510,12 +506,10 @@
         @keyframes cursorBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
         .social-icons-row { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-bottom: 12px; }
-        .social-icon-link { color: var(--text-main); font-size: 1.56rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); transition: transform 0.16s ease, color 0.16s ease; }
-        .social-icon-link:hover { transform: translateY(-2px); color: #7dd3fc; }
+        .social-icon-link { color: var(--text-main); font-size: 1.56rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); transition: transform 0.16s ease; }
         .social-icon-link.hidden { display: none; }
         .social-icon-link:active { transform: scale(0.92); }
         body.light-theme .social-icon-link { filter: none; }
-        body.light-theme .social-icon-link:hover { color: #0284c7; }
 
         .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; font-size: 0.76rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
         .meta-item { display: inline-flex; align-items: center; gap: 4px; }
@@ -542,7 +536,6 @@
             color: var(--text-main);
             transition: transform 0.18s ease, border-color 0.2s ease;
         }
-        .status-247-card:hover { border-color: rgba(192, 132, 252, 0.45); }
         .status-247-card.hidden { display: none; }
         .status-247-card:active { transform: scale(0.985); }
         body.light-theme .status-247-card { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.12); }
@@ -608,10 +601,8 @@
         body.light-theme .seek-slider { background: linear-gradient(90deg, var(--text-main) var(--seek-pct), rgba(15, 23, 42, 0.18) var(--seek-pct)); }
         .seek-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--text-main); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.28); cursor: pointer; }
         .ip-controls { grid-area: controls; display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--glass-border); flex-shrink: 0; }
-        .ip-btn { width: 38px; height: 32px; border: none; background: transparent; color: var(--text-main); font-size: 1.14rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 10px; transition: color 0.16s ease, background 0.16s ease, transform 0.12s ease; }
-        .ip-btn:active { transform: scale(0.9); }
-        .ip-btn.active { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
-        body.light-theme .ip-btn.active { color: #0284c7; background: rgba(2, 132, 199, 0.12); }
+        .ip-btn { width: 38px; height: 32px; border: none; background: transparent; color: var(--text-main); font-size: 1.18rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 10px; }
+        .ip-btn.active { color: #0284c7; }
         .ip-btn.play { width: 48px; height: 34px; font-size: 1.38rem; background: rgba(2, 132, 199, 0.16); }
 
         .quick-audio-bar { display: flex; align-items: center; gap: 7px; padding: 6px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(14, 15, 22, 0.82)); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
@@ -630,14 +621,11 @@
         .bank-section.hidden { display: none; }
         .bank-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 2px; }
         .bank-heading { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-        .bank-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 10px 11px; margin-bottom: 9px; transition: border-color 0.18s ease; }
-        .bank-card:last-child { margin-bottom: 0; }
-        .bank-card:hover { border-color: rgba(56, 189, 248, 0.35); }
+        .bank-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 10px 11px; margin-bottom: 9px; }
         .bank-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
         .bank-badge { font-size: 0.64rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; color: #fff; }
         .bank-actions { display: flex; gap: 5px; }
-        .pill-btn { font-size: 0.66rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); cursor: pointer; transition: background 0.15s ease, transform 0.12s ease; }
-        .pill-btn:active { transform: scale(0.94); }
+        .pill-btn { font-size: 0.66rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); cursor: pointer; }
         body.light-theme .pill-btn { background: rgba(15, 23, 42, 0.06); }
         .bank-body { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
         .bank-info { flex: 1; min-width: 0; font-size: 0.72rem; line-height: 1.45; }
@@ -645,19 +633,14 @@
         body:not(.light-theme) .stk-line { color: #f472b6; }
         .bank-sub-line { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .bank-sub-line strong { color: var(--text-main); }
-        .qr-box { width: 56px; text-align: center; cursor: pointer; flex-shrink: 0; }
-        .qr-box img { width: 54px; height: 54px; border-radius: 9px; background: #fff; padding: 2px; display: block; margin: 0 auto; object-fit: contain; }
-
-        .profile-footer {
-            text-align: center;
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            padding: 4px 2px 0;
-            letter-spacing: 0.02em;
-            opacity: 0.78;
-        }
-        .profile-footer.hidden { display: none; }
+        .qr-box { width: 56px; text-align: center; cursor: pointer; flex-shrink: 0; transition: transform 0.16s ease; }
+        .qr-box:active { transform: scale(0.94); }
+        .qr-box img { width: 54px; height: 54px; border-radius: 9px; background: #fff; padding: 2px; display: block; margin: 0 auto; }
+        .bank-transfer-row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--glass-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .bank-transfer-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.34); background: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(99, 102, 241, 0.18)); color: #bae6fd; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease; }
+        .bank-transfer-btn:hover { border-color: rgba(56, 189, 248, 0.62); background: linear-gradient(135deg, rgba(2, 132, 199, 0.3), rgba(99, 102, 241, 0.28)); }
+        .bank-transfer-btn:active { transform: scale(0.98); }
+        body.light-theme .bank-transfer-btn { color: #0369a1; border-color: rgba(2, 132, 199, 0.3); background: rgba(2, 132, 199, 0.1); }
 
         /* ================= TOAST & QR MODAL ================= */
         .toast-msg { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: rgba(15, 23, 42, 0.96); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; opacity: 0; pointer-events: none; z-index: 90; transition: 0.22s; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); max-width: calc(100vw - 28px); }
@@ -665,14 +648,32 @@
         .toast-action-btn { border: 1px solid rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.28)); color: #bae6fd; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; cursor: pointer; flex-shrink: 0; }
         .toast-action-btn:active { transform: scale(0.95); }
 
-        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
         .qr-modal.open { display: flex; }
-        .qr-modal-box { width: 100%; max-width: 320px; background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 18px 16px; text-align: center; color: var(--text-main); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
-        .qr-modal-box img { width: 220px; height: 220px; object-fit: contain; background: #fff; border-radius: 12px; padding: 6px; margin: 12px auto; display: block; }
-        .qr-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
-        .qr-act-btn { padding: 8px 10px; border-radius: 11px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-        .qr-act-btn.primary { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: rgba(125, 211, 252, 0.4); color: #fff; }
-        body.light-theme .qr-act-btn:not(.primary) { background: rgba(15, 23, 42, 0.06); }
+        .qr-modal-box { width: 100%; max-width: 336px; max-height: 90vh; overflow-y: auto; background: var(--panel-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 18px 16px; text-align: center; color: var(--text-main); box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55); }
+        .qr-modal-box img { width: 214px; height: 214px; object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; margin: 10px auto 6px; display: block; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.18s ease; }
+        .qr-modal-box img:active { transform: scale(0.97); }
+        .qr-tap-hint { font-size: 0.7rem; color: #7dd3fc; font-weight: 600; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+        body.light-theme .qr-tap-hint { color: #0284c7; }
+        .qr-content-chip { font-size: 0.74rem; color: var(--text-main); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); border-radius: 10px; padding: 6px 10px; margin: 8px 0 11px; word-break: break-word; }
+        body.light-theme .qr-content-chip { background: rgba(15, 23, 42, 0.05); }
+        .qr-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+        .qr-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: transform 0.14s ease, border-color 0.16s ease; }
+        .qr-action-btn:active { transform: scale(0.96); }
+        .qr-action-btn.save { border-color: rgba(52, 211, 153, 0.42); background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+        .qr-action-btn.bank { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff; }
+        body.light-theme .qr-action-btn.save { color: #047857; background: rgba(16, 185, 129, 0.14); }
+        .qr-bank-picker { display: none; margin: 10px 0 4px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); text-align: left; }
+        .qr-bank-picker.open { display: block; }
+        body.light-theme .qr-bank-picker { background: rgba(15, 23, 42, 0.04); }
+        .qr-bank-picker-title { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; line-height: 1.4; }
+        .qr-bank-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .qr-bank-app-chip { padding: 7px 5px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); color: var(--text-main); font-size: 0.68rem; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease; }
+        .qr-bank-app-chip:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.16); }
+        .qr-bank-app-chip:active { transform: scale(0.95); }
+        .qr-bank-app-chip.recommended { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.2); color: #bae6fd; }
+        body.light-theme .qr-bank-app-chip { background: #ffffff; }
+        body.light-theme .qr-bank-app-chip.recommended { color: #0369a1; background: rgba(2, 132, 199, 0.12); }
         .qr-close-btn { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.08); color: var(--text-main); font-weight: 700; cursor: pointer; margin-top: 8px; }
         body.light-theme .qr-close-btn { background: rgba(15, 23, 42, 0.06); }
 
@@ -754,29 +755,79 @@
             border-bottom: 1px solid var(--adm-border);
             flex-shrink: 0;
         }
-        .adm-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .adm-brand-logo {
-            width: 38px; height: 38px; border-radius: 12px;
-            background: linear-gradient(135deg, #0284c7, #6366f1); color: #ffffff;
-            display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem;
-            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.32); flex-shrink: 0;
+        .adm-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
         }
-        .adm-brand-text { display: flex; flex-direction: column; min-width: 0; }
-        .adm-brand-title { display: inline-flex; align-items: center; gap: 7px; font-size: 0.96rem; font-weight: 800; letter-spacing: -0.01em; }
+        .adm-brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.32);
+            flex-shrink: 0;
+        }
+        .adm-brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .adm-brand-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
         .adm-status-chip {
-            font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-            padding: 2px 7px; border-radius: 999px;
-            background: rgba(251, 113, 133, 0.16); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.34);
+            font-size: 0.62rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(251, 113, 133, 0.16);
+            color: #fb7185;
+            border: 1px solid rgba(251, 113, 133, 0.34);
         }
         .adm-shell:not(.is-locked) .adm-status-chip {
-            background: rgba(52, 211, 153, 0.16); color: #34d399; border-color: rgba(52, 211, 153, 0.36);
+            background: rgba(52, 211, 153, 0.16);
+            color: #34d399;
+            border-color: rgba(52, 211, 153, 0.36);
         }
-        .adm-brand-sub { font-size: 0.7rem; color: var(--adm-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .adm-head-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .adm-brand-sub {
+            font-size: 0.7rem;
+            color: var(--adm-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .adm-head-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
         .adm-icon-btn {
-            width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--adm-border);
-            background: var(--adm-surface); color: var(--adm-text);
-            display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; cursor: pointer;
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            border: 1px solid var(--adm-border);
+            background: var(--adm-surface);
+            color: var(--adm-text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
             transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
         }
         .adm-icon-btn:hover { background: var(--adm-surface-hi); border-color: rgba(56, 189, 248, 0.45); }
@@ -784,84 +835,189 @@
         .adm-shell.is-locked #admLockBtn { display: none; }
 
         /* Lock Gate View */
-        .adm-gate { display: none; padding: 26px 20px 28px; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+        .adm-gate {
+            display: none;
+            padding: 26px 20px 28px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
         .adm-shell.is-locked .adm-gate { display: flex; }
         .adm-shell.is-locked .adm-workspace { display: none; }
+
         .adm-gate-orb {
-            width: 64px; height: 64px; border-radius: 20px;
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
             background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.24));
-            border: 1px solid rgba(125, 211, 252, 0.38); color: #7dd3fc; font-size: 1.85rem;
-            display: inline-flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(125, 211, 252, 0.38);
+            color: #7dd3fc;
+            font-size: 1.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
         }
         body.light-theme .adm-gate-orb { color: #0284c7; }
         .adm-gate-title { font-size: 1.06rem; font-weight: 800; }
         .adm-gate-desc { font-size: 0.77rem; color: var(--adm-muted); max-width: 300px; line-height: 1.48; }
-        .adm-gate-form { width: 100%; max-width: 330px; display: flex; flex-direction: column; gap: 11px; }
+
+        .adm-gate-form {
+            width: 100%;
+            max-width: 330px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
         .adm-pass-box {
-            display: flex; align-items: center; border-radius: 14px; border: 1px solid var(--adm-border);
-            background: rgba(0, 0, 0, 0.28); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            border-radius: 14px;
+            border: 1px solid var(--adm-border);
+            background: rgba(0, 0, 0, 0.28);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         body.light-theme .adm-pass-box { background: #ffffff; }
-        .adm-pass-box:focus-within { border-color: var(--adm-accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
-        .adm-pass-box > i { padding-left: 13px; color: var(--adm-muted); font-size: 1.02rem; }
+        .adm-pass-box:focus-within {
+            border-color: var(--adm-accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+        .adm-pass-box > i {
+            padding-left: 13px;
+            color: var(--adm-muted);
+            font-size: 1.02rem;
+        }
         .adm-pass-input {
-            flex: 1; min-width: 0; border: none; background: transparent; color: var(--adm-text);
-            padding: 12px 8px 12px 10px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.16em; outline: none;
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: var(--adm-text);
+            padding: 12px 8px 12px 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            outline: none;
         }
         .adm-pass-input.plain { letter-spacing: 0.02em; }
         .adm-pass-eye {
-            width: 40px; height: 40px; border: none; background: transparent; color: var(--adm-muted);
-            font-size: 1.06rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: var(--adm-muted);
+            font-size: 1.06rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-        .adm-dots-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+        .adm-dots-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+        }
         .adm-dots { display: flex; gap: 6px; }
         .adm-dot {
-            width: 8px; height: 8px; border-radius: 50%; background: rgba(148, 163, 184, 0.3);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.3);
             transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         }
-        .adm-dot.on { background: var(--adm-accent); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); transform: scale(1.18); }
+        .adm-dot.on {
+            background: var(--adm-accent);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+            transform: scale(1.18);
+        }
         .adm-dots-count { font-size: 0.7rem; color: var(--adm-muted); font-weight: 600; }
         .adm-gate-err { font-size: 0.75rem; font-weight: 700; color: var(--adm-danger); min-height: 18px; }
         .adm-gate-form.shake { animation: admShake 0.34s ease; }
         @keyframes admShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
 
         /* Workspace (Unlocked) */
-        .adm-workspace { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+        .adm-workspace {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            flex: 1;
+        }
+
+        /* Tab Bar */
         .adm-tabs {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 10px 12px;
-            border-bottom: 1px solid var(--adm-border); background: rgba(255, 255, 255, 0.02); flex-shrink: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--adm-border);
+            background: rgba(255, 255, 255, 0.02);
+            flex-shrink: 0;
         }
         .adm-tab-btn {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-            padding: 7px 4px; border-radius: 12px; border: 1px solid transparent; background: transparent;
-            color: var(--adm-muted); font-size: 0.67rem; font-weight: 700; cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 7px 4px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--adm-muted);
+            font-size: 0.67rem;
+            font-weight: 700;
+            cursor: pointer;
             transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
         }
         .adm-tab-btn i { font-size: 1.08rem; }
         .adm-tab-btn:hover { background: var(--adm-surface); color: var(--adm-text); }
         .adm-tab-btn.active {
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.18));
-            border-color: rgba(56, 189, 248, 0.42); color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.42);
+            color: #7dd3fc;
         }
         body.light-theme .adm-tab-btn.active { color: #0284c7; }
 
+        /* Scrollable Body */
         .adm-body {
-            flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 20px;
-            scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 14px 14px 20px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
         }
         .adm-pane { display: none; flex-direction: column; gap: 12px; }
         .adm-pane.active { display: flex; animation: admFadeIn 0.2s ease; }
         @keyframes admFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* Cards & Form Controls inside Admin */
         .adm-card {
-            background: var(--adm-surface); border: 1px solid var(--adm-border);
-            border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 10px;
+            background: var(--adm-surface);
+            border: 1px solid var(--adm-border);
+            border-radius: 16px;
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
-        .adm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .adm-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
         .adm-card-title {
-            display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800;
-            text-transform: uppercase; letter-spacing: 0.05em; color: var(--adm-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--adm-muted);
         }
         .adm-card-title i { color: var(--adm-accent); font-size: 0.95rem; }
 
@@ -872,43 +1028,68 @@
 
         .adm-label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--adm-muted); margin-bottom: 4px; }
         .adm-input, .adm-textarea, .adm-select {
-            width: 100%; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--adm-border);
-            background: rgba(0, 0, 0, 0.26); color: var(--adm-text); font-size: 0.78rem; font-weight: 500;
-            outline: none; transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 11px;
+            border: 1px solid var(--adm-border);
+            background: rgba(0, 0, 0, 0.26);
+            color: var(--adm-text);
+            font-size: 0.78rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
         body.light-theme .adm-input,
         body.light-theme .adm-textarea,
         body.light-theme .adm-select { background: #ffffff; }
         .adm-input:focus, .adm-textarea:focus, .adm-select:focus {
-            border-color: var(--adm-accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+            border-color: var(--adm-accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
         }
         .adm-textarea { resize: vertical; min-height: 68px; line-height: 1.45; }
         .adm-select option { background: #0f172a; color: #ffffff; }
         body.light-theme .adm-select option { background: #ffffff; color: #0f172a; }
 
         .adm-btn {
-            flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 9px 12px; border-radius: 11px; border: 1px solid var(--adm-border);
-            background: var(--adm-surface-hi); color: var(--adm-text); font-size: 0.76rem; font-weight: 700;
-            cursor: pointer; transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 12px;
+            border-radius: 11px;
+            border: 1px solid var(--adm-border);
+            background: var(--adm-surface-hi);
+            color: var(--adm-text);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
         }
         .adm-btn:hover { border-color: rgba(56, 189, 248, 0.45); }
         .adm-btn:active { transform: scale(0.97); }
         .adm-btn.primary {
             border-color: rgba(125, 211, 252, 0.4);
-            background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff;
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #ffffff;
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
         }
         .adm-btn.danger {
-            border-color: rgba(251, 113, 133, 0.38); background: rgba(244, 63, 94, 0.14); color: #fda4af;
+            border-color: rgba(251, 113, 133, 0.38);
+            background: rgba(244, 63, 94, 0.14);
+            color: #fda4af;
         }
         body.light-theme .adm-btn.danger { color: #e11d48; }
         .adm-btn.compact { flex: 0 0 auto; padding: 9px 13px; }
-        .adm-btn.sm { padding: 5px 9px; font-size: 0.7rem; border-radius: 9px; flex: 0 0 auto; }
+        .adm-btn.sm { padding: 6px 9px; font-size: 0.71rem; border-radius: 9px; }
 
         /* Live Frame Preview Stage inside Frame Tab */
         .adm-frame-stage {
-            display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            border-radius: 14px;
             background: radial-gradient(circle at 22% 50%, rgba(56, 189, 248, 0.15), rgba(8, 10, 18, 0.65));
             border: 1px solid var(--adm-border);
         }
@@ -916,121 +1097,254 @@
             background: radial-gradient(circle at 22% 50%, rgba(56, 189, 248, 0.14), rgba(226, 232, 240, 0.7));
         }
         .adm-stage-avt {
-            position: relative; width: 96px; height: 96px; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center; overflow: visible;
+            position: relative;
+            width: 96px;
+            height: 96px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
         }
         .adm-stage-photo {
-            width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
-            border: 2px solid rgba(186, 230, 253, 0.9); position: relative; z-index: 2;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(186, 230, 253, 0.9);
+            position: relative;
+            z-index: 2;
         }
         .adm-stage-frame {
-            position: absolute; width: 84px; height: 84px; object-fit: contain;
-            z-index: 3; pointer-events: none; transition: width 0.12s ease, height 0.12s ease;
+            position: absolute;
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            z-index: 3;
+            pointer-events: none;
+            transition: width 0.12s ease, height 0.12s ease;
         }
         .adm-stage-frame.hidden { display: none; }
-        .adm-stage-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; color: var(--adm-muted); }
+        .adm-stage-meta {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.74rem;
+            color: var(--adm-muted);
+        }
         .adm-stage-meta strong { color: var(--adm-text); font-size: 0.84rem; }
 
         /* Size Slider with - / + Stepper */
         .adm-slider-box { display: flex; flex-direction: column; gap: 6px; }
-        .adm-slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; color: var(--adm-muted); }
-        .adm-slider-head strong { color: var(--adm-accent); font-variant-numeric: tabular-nums; font-weight: 800; }
-        .adm-stepper-row { display: flex; align-items: center; gap: 8px; }
+        .adm-slider-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.73rem;
+            color: var(--adm-muted);
+        }
+        .adm-slider-head strong {
+            color: var(--adm-accent);
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+        }
+        .adm-stepper-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
         .adm-step-btn {
-            width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--adm-border);
-            background: var(--adm-surface-hi); color: var(--adm-text); font-size: 0.95rem; font-weight: 800;
-            display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--adm-border);
+            background: var(--adm-surface-hi);
+            color: var(--adm-text);
+            font-size: 0.95rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
         }
         .adm-step-btn:active { transform: scale(0.9); }
         .adm-range {
-            flex: 1; width: 100%; -webkit-appearance: none; appearance: none; height: 5px;
-            border-radius: 999px; background: rgba(148, 163, 184, 0.32); outline: none; cursor: pointer;
+            flex: 1;
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.32);
+            outline: none;
+            cursor: pointer;
         }
         .adm-range::-webkit-slider-thumb {
-            -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
-            background: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); cursor: pointer;
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+            cursor: pointer;
         }
 
         /* Preset Choice Tiles */
         .adm-tile {
-            position: relative; padding: 8px 6px; border-radius: 13px; border: 1px solid var(--adm-border);
-            background: rgba(255, 255, 255, 0.03); color: var(--adm-text); font-size: 0.73rem; font-weight: 700;
-            cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px;
+            position: relative;
+            padding: 8px 6px;
+            border-radius: 13px;
+            border: 1px solid var(--adm-border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--adm-text);
+            font-size: 0.73rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
             transition: border-color 0.16s ease, background 0.16s ease;
         }
-        .adm-tile.active { border-color: var(--adm-accent); background: rgba(56, 189, 248, 0.15); }
+        .adm-tile.active {
+            border-color: var(--adm-accent);
+            background: rgba(56, 189, 248, 0.15);
+        }
         .adm-tile::after {
-            content: '✓'; position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; border-radius: 50%;
-            background: #38bdf8; color: #082f49; font-size: 0.62rem; font-weight: 900; display: none;
-            align-items: center; justify-content: center;
+            content: '✓';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #38bdf8;
+            color: #082f49;
+            font-size: 0.62rem;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
         }
         .adm-tile.active::after { display: inline-flex; }
         .adm-tile-thumb {
-            width: 50px; height: 50px; border-radius: 50%; background: rgba(15, 23, 42, 0.65);
-            display: flex; align-items: center; justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .adm-tile-thumb img { width: 48px; height: 48px; object-fit: contain; display: block; }
         .adm-tile-thumb i { font-size: 1.3rem; color: var(--adm-muted); }
         .adm-bg-swatch { width: 100%; height: 46px; border-radius: 9px; display: block; }
 
         .adm-chip {
-            padding: 7px 6px; border-radius: 10px; border: 1px solid var(--adm-border);
-            background: var(--adm-surface); color: var(--adm-text); font-size: 0.72rem; font-weight: 700;
-            cursor: pointer; text-align: center; transition: border-color 0.16s ease, background 0.16s ease;
+            padding: 7px 6px;
+            border-radius: 10px;
+            border: 1px solid var(--adm-border);
+            background: var(--adm-surface);
+            color: var(--adm-text);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: border-color 0.16s ease, background 0.16s ease;
         }
-        .adm-chip.active { border-color: var(--adm-accent); background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+        .adm-chip.active {
+            border-color: var(--adm-accent);
+            background: rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+        }
         body.light-theme .adm-chip.active { color: #0284c7; }
 
         /* Toggle Switch Row */
         .adm-switch-row {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.025);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
             border: 1px solid var(--adm-border);
         }
         .adm-switch-info { display: flex; flex-direction: column; gap: 1px; }
         .adm-switch-info strong { font-size: 0.78rem; font-weight: 700; }
         .adm-switch-info span { font-size: 0.68rem; color: var(--adm-muted); }
-        .adm-switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; display: inline-block; }
+        .adm-switch {
+            position: relative;
+            width: 42px;
+            height: 24px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
         .adm-switch input { opacity: 0; width: 0; height: 0; }
         .adm-switch-track {
-            position: absolute; inset: 0; border-radius: 999px; background: rgba(148, 163, 184, 0.34);
-            cursor: pointer; transition: background 0.2s ease;
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.34);
+            cursor: pointer;
+            transition: background 0.2s ease;
         }
         .adm-switch-track::before {
-            content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px;
-            border-radius: 50%; background: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .adm-switch input:checked + .adm-switch-track { background: linear-gradient(135deg, #0284c7, #6366f1); }
-        .adm-switch input:checked + .adm-switch-track::before { transform: translateX(18px); }
+        .adm-switch input:checked + .adm-switch-track {
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+        }
+        .adm-switch input:checked + .adm-switch-track::before {
+            transform: translateX(18px);
+        }
 
         /* Accent Color Swatches */
         .adm-swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
         .adm-color-dot {
-            width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent;
-            cursor: pointer; position: relative; transition: transform 0.14s ease, box-shadow 0.16s ease;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.14s ease, box-shadow 0.16s ease;
         }
-        .adm-color-dot.active { transform: scale(1.12); border-color: #ffffff; box-shadow: 0 0 0 2px #0284c7; }
+        .adm-color-dot.active {
+            transform: scale(1.12);
+            border-color: #ffffff;
+            box-shadow: 0 0 0 2px #0284c7;
+        }
 
         /* Bank Manager List & Playlist inside Admin */
         .adm-list { display: flex; flex-direction: column; gap: 7px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
         .adm-bank-row {
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            padding: 9px 10px; border-radius: 12px; border: 1px solid var(--adm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 9px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--adm-border);
             background: rgba(255, 255, 255, 0.03);
         }
-        .adm-bank-row.editing { border-color: var(--adm-accent); background: rgba(56, 189, 248, 0.12); }
         .adm-bank-row-meta { min-width: 0; flex: 1; }
         .adm-bank-row-title { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800; }
         .adm-bank-pill { font-size: 0.62rem; padding: 2px 7px; border-radius: 999px; color: #ffffff; font-weight: 800; }
         .adm-bank-row-sub { font-size: 0.69rem; color: var(--adm-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-        .adm-row-btns { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
-        .adm-mini-btn {
-            width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--adm-border);
-            background: var(--adm-surface-hi); color: var(--adm-text);
-            display: inline-flex; align-items: center; justify-content: center; font-size: 0.92rem; cursor: pointer;
-        }
-        .adm-mini-btn:hover { border-color: var(--adm-accent); color: var(--adm-accent); }
 
         .song-item { position: relative; display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 12px; border: 1px solid var(--adm-border); background: rgba(255, 255, 255, 0.03); cursor: pointer; text-align: left; color: var(--adm-text); transition: transform 0.2s ease, opacity 0.2s ease, max-height 0.22s ease, border-color 0.18s ease; overflow: hidden; }
         .song-item.active { border-color: #38bdf8; background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.05)); }
@@ -1048,8 +1362,13 @@
 
         /* Avatar mini strip in Profile tab */
         .adm-avt-strip {
-            display: flex; align-items: center; gap: 11px; padding: 9px; border-radius: 13px;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--adm-border);
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 9px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--adm-border);
         }
         .adm-avt-strip img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; flex-shrink: 0; }
         .adm-avt-strip-info { flex: 1; min-width: 0; font-size: 0.71rem; color: var(--adm-muted); }
@@ -1057,8 +1376,11 @@
 
         .adm-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
         .adm-stat-pill {
-            padding: 9px 8px; border-radius: 12px; border: 1px solid var(--adm-border);
-            background: rgba(255, 255, 255, 0.025); text-align: center;
+            padding: 9px 8px;
+            border-radius: 12px;
+            border: 1px solid var(--adm-border);
+            background: rgba(255, 255, 255, 0.025);
+            text-align: center;
         }
         .adm-stat-pill strong { display: block; font-size: 0.88rem; color: var(--adm-accent); }
         .adm-stat-pill span { font-size: 0.66rem; color: var(--adm-muted); }
@@ -1066,9 +1388,13 @@
         @media (max-width: 520px) {
             .adm-backdrop { padding: 0; align-items: flex-end; }
             .adm-shell {
-                max-width: 100%; max-height: 92vh;
-                border-bottom-left-radius: 0; border-bottom-right-radius: 0;
-                border-left: none; border-right: none; border-bottom: none;
+                max-width: 100%;
+                max-height: 92vh;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                border-left: none;
+                border-right: none;
+                border-bottom: none;
             }
         }
     </style>
@@ -1089,14 +1415,9 @@
             </button>
             <input class="volume-slider" id="volumeSlider" type="range" min="0" max="100" step="1" value="100" aria-label="Âm lượng">
         </div>
-        <div class="top-right-group">
-            <button class="float-btn" id="shareProfileBtn" type="button" title="Chia sẻ trang Bio">
-                <i class="ri-share-forward-line"></i>
-            </button>
-            <button class="float-btn" id="openAdminBtn" type="button" title="Mở Admin Studio">
-                <i class="ri-shield-keyhole-line" id="adminTriggerIcon"></i>
-            </button>
-        </div>
+        <button class="float-btn" id="openAdminBtn" type="button" title="Mở Admin Studio">
+            <i class="ri-shield-keyhole-line" id="adminTriggerIcon"></i>
+        </button>
     </div>
 
     <div class="wrapper" id="profileWrapper">
@@ -1142,11 +1463,11 @@
                 </span>
             </div>
 
-            <div class="badge-pill" id="badgePill">
-                <i class="ri-vip-diamond-fill" title="VIP Creator"></i>
-                <i class="ri-music-2-fill b-blue" title="Music Lover"></i>
-                <i class="ri-sparkling-2-fill b-pink" title="Web Designer"></i>
-                <i class="ri-heart-3-fill" style="color:#fb7185" title="Friendly"></i>
+            <div class="badge-pill">
+                <i class="ri-vip-diamond-fill"></i>
+                <i class="ri-music-2-fill b-blue"></i>
+                <i class="ri-sparkling-2-fill b-pink"></i>
+                <i class="ri-heart-3-fill" style="color:#fb7185"></i>
             </div>
 
             <div class="bio-lines">
@@ -1158,16 +1479,12 @@
                 <a class="social-icon-link" id="socialZaloLink" href="https://zalo.me/0396173650" target="_blank" rel="noopener noreferrer" title="Zalo"><i class="ri-chat-3-fill"></i></a>
                 <a class="social-icon-link" id="socialTiktokLink" href="https://www.tiktok.com/@ngson666?_r=1&_t=ZS-9CK2MybqLCe" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="ri-tiktok-fill"></i></a>
                 <a class="social-icon-link" id="socialMessLink" href="https://m.me/ngson2178" target="_blank" rel="noopener noreferrer" title="Messenger"><i class="ri-messenger-fill"></i></a>
-                <a class="social-icon-link hidden" id="socialIgLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="ri-instagram-fill"></i></a>
-                <a class="social-icon-link hidden" id="socialYtLink" href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="ri-youtube-fill"></i></a>
-                <a class="social-icon-link hidden" id="socialTeleLink" href="https://t.me" target="_blank" rel="noopener noreferrer" title="Telegram"><i class="ri-telegram-fill"></i></a>
-                <a class="social-icon-link hidden" id="socialGithubLink" href="https://github.com" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="ri-github-fill"></i></a>
             </div>
 
             <div class="meta-row">
                 <span class="meta-item eye-counter"><i class="ri-eye-line"></i> <span id="viewCount" class="view-count-num">214</span></span>
                 <span class="meta-item"><i class="ri-map-pin-line"></i> <span id="profileLocationText">Việt Nam</span></span>
-                <span class="meta-item"><i class="ri-time-line"></i> <span id="metaClock">00:00:00</span></span>
+                <span class="meta-item"><i class="ri-time-line"></i> <span id="metaClock">15:38:00</span></span>
                 <span class="meta-item" id="weatherBadge" title="Thời tiết TP. Hồ Chí Minh"><i class="ri-sun-cloudy-line" id="weatherIcon"></i> <span id="weatherText">31°C</span></span>
             </div>
         </section>
@@ -1205,7 +1522,6 @@
                 </div>
             </div>
             <div class="ip-controls">
-                <button class="ip-btn" id="shuffleToggleBtn" type="button" title="Phát ngẫu nhiên"><i class="ri-shuffle-line"></i></button>
                 <button class="ip-btn" id="prevTrackBtn" type="button" title="Bài trước"><i class="ri-skip-back-fill"></i></button>
                 <button class="ip-btn play" id="playToggleBtn" type="button" title="Phát / Tạm dừng"><i class="ri-play-fill"></i></button>
                 <button class="ip-btn" id="nextTrackBtn" type="button" title="Bài tiếp"><i class="ri-skip-forward-fill"></i></button>
@@ -1216,7 +1532,7 @@
         <div class="quick-audio-bar" id="quickAudioBar">
             <div class="quick-audio-wrap">
                 <i class="ri-music-2-fill quick-audio-icon" id="quickAudioIcon"></i>
-                <input class="quick-audio-input" id="quickAudioInput" type="url" placeholder="Dán link .mp3 hoặc link YouTube mở ngoài..." data-allow-copy="1">
+                <input class="quick-audio-input" id="quickAudioInput" type="url" placeholder="Dán link .mp3 hoặc link YouTube phát nhạc..." data-allow-copy="1">
             </div>
             <button class="quick-audio-btn" id="quickAudioPlayBtn" type="button"><i class="ri-play-fill"></i> Phát</button>
         </div>
@@ -1227,22 +1543,24 @@
             </div>
             <div id="bankList"></div>
         </section>
-
-        <footer class="profile-footer" id="profileFooter">© 2026 Văn Bắc · Bio Profile</footer>
     </div>
 
-    <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="Mã QR ngân hàng">
+    <div class="qr-modal" id="qrModal">
         <div class="qr-modal-box">
-            <div id="qrModalTitle" style="font-weight:800">Techcombank</div>
-            <img id="qrModalImg" src="" alt="QR Code" referrerpolicy="no-referrer">
-            <div id="qrModalStk" style="font-weight:800;margin-bottom:4px">STK: 3699999950</div>
+            <div id="qrModalTitle" style="font-weight:800;font-size:1rem">Techcombank</div>
+            <img id="qrModalImg" src="" alt="QR Code" title="Chạm để lưu ảnh QR" referrerpolicy="no-referrer">
+            <div class="qr-tap-hint" id="qrTapHint"><i class="ri-download-cloud-2-line"></i> Chạm vào mã QR để lưu ảnh</div>
+            <div id="qrModalStk" style="font-weight:800;margin-bottom:3px">STK: 3699999950</div>
             <div id="qrModalSub" style="font-size:0.78rem;color:var(--text-muted)">Chủ TK: NGUYEN NGOC SON</div>
-            <div id="qrModalContent" style="font-size:0.72rem;color:var(--text-muted);margin-top:2px">Nội dung: KAYS VN DONATE</div>
-            <div class="qr-modal-actions">
-                <button class="qr-act-btn primary" id="qrModalCopyStkBtn" type="button" data-allow-copy="1"><i class="ri-file-copy-line"></i> Copy STK</button>
-                <button class="qr-act-btn" id="qrModalCopyContentBtn" type="button" data-allow-copy="1"><i class="ri-chat-quote-line"></i> Copy ND</button>
+            <div class="qr-content-chip" id="qrModalContent">Nội dung CK: <strong>KAYS VN DONATE</strong></div>
+            <div class="qr-action-row">
+                <button class="qr-action-btn save" id="saveQrModalBtn" type="button"><i class="ri-download-2-line"></i> Lưu ảnh QR</button>
+                <button class="qr-action-btn bank" id="openBankAppBtn" type="button"><i class="ri-bank-line"></i> Chuyển sang ngân hàng</button>
             </div>
-            <button class="qr-act-btn" id="qrModalDownloadBtn" type="button" style="width:100%;margin-top:7px"><i class="ri-download-2-line"></i> Mở / Tải mã QR</button>
+            <div class="qr-bank-picker" id="qrBankPicker">
+                <div class="qr-bank-picker-title">Chọn app ngân hàng bạn dùng để chuyển đúng ngân hàng, STK &amp; cú pháp đã đặt:</div>
+                <div class="qr-bank-grid" id="qrBankGrid"></div>
+            </div>
             <button class="qr-close-btn" id="closeQrModalBtn" type="button">Đóng</button>
         </div>
     </div>
@@ -1253,7 +1571,7 @@
     </div>
 
     <!-- ================================================================
-         ADMIN STUDIO MODAL (CONTROL CENTER v3)
+         BRAND NEW ADMIN STUDIO MODAL (CONTROL CENTER v3)
          ================================================================ -->
     <div class="adm-backdrop" id="admBackdrop" aria-hidden="true">
         <div class="adm-shell is-locked" id="admShell" role="dialog" aria-modal="true" aria-label="Admin Studio">
@@ -1344,22 +1662,9 @@
                                     <input class="adm-input" id="admNameInput" type="text" placeholder="Văn Bắc" data-allow-copy="1">
                                 </div>
                                 <div>
-                                    <label class="adm-label" for="admLocInput">Vị trí hiển thị</label>
+                                    <label class="adm-label" for="admLocInput">Vị trí</label>
                                     <input class="adm-input" id="admLocInput" type="text" placeholder="Việt Nam" data-allow-copy="1">
                                 </div>
-                            </div>
-                            <div>
-                                <label class="adm-label" for="admWeatherCitySelect">Khu vực hiển thị thời tiết</label>
-                                <select class="adm-select" id="admWeatherCitySelect">
-                                    <option value="hcm">TP. Hồ Chí Minh</option>
-                                    <option value="hanoi">Hà Nội</option>
-                                    <option value="hungyen">Hưng Yên</option>
-                                    <option value="danang">Đà Nẵng</option>
-                                    <option value="haiphong">Hải Phòng</option>
-                                    <option value="cantho">Cần Thơ</option>
-                                    <option value="nhatrang">Nha Trang</option>
-                                    <option value="dalat">Đà Lạt</option>
-                                </select>
                             </div>
                             <div class="adm-grid-3">
                                 <div>
@@ -1374,10 +1679,6 @@
                                     <label class="adm-label" for="admStatusBadgeInput">Nhãn phải</label>
                                     <input class="adm-input" id="admStatusBadgeInput" type="text" placeholder="24/7" data-allow-copy="1">
                                 </div>
-                            </div>
-                            <div>
-                                <label class="adm-label" for="admFooterInput">Chân trang (để trống để ẩn)</label>
-                                <input class="adm-input" id="admFooterInput" type="text" placeholder="© 2026 Văn Bắc · Bio Profile" data-allow-copy="1">
                             </div>
                             <div class="adm-switch-row">
                                 <div class="adm-switch-info">
@@ -1416,22 +1717,6 @@
                                     <label class="adm-label" for="admMessInput">Messenger</label>
                                     <input class="adm-input" id="admMessInput" type="url" placeholder="https://m.me/..." data-allow-copy="1">
                                 </div>
-                                <div>
-                                    <label class="adm-label" for="admIgInput">Instagram (tùy chọn)</label>
-                                    <input class="adm-input" id="admIgInput" type="url" placeholder="https://instagram.com/..." data-allow-copy="1">
-                                </div>
-                                <div>
-                                    <label class="adm-label" for="admYtInput">YouTube (tùy chọn)</label>
-                                    <input class="adm-input" id="admYtInput" type="url" placeholder="https://youtube.com/..." data-allow-copy="1">
-                                </div>
-                                <div>
-                                    <label class="adm-label" for="admTeleInput">Telegram (tùy chọn)</label>
-                                    <input class="adm-input" id="admTeleInput" type="url" placeholder="https://t.me/..." data-allow-copy="1">
-                                </div>
-                                <div>
-                                    <label class="adm-label" for="admGithubInput">GitHub (tùy chọn)</label>
-                                    <input class="adm-input" id="admGithubInput" type="url" placeholder="https://github.com/..." data-allow-copy="1">
-                                </div>
                             </div>
                             <div>
                                 <label class="adm-label" for="admBioInput">Các dòng Bio chữ chạy (mỗi dòng 1 câu)</label>
@@ -1451,6 +1736,7 @@
                                 <span class="adm-card-title"><i class="ri-vip-crown-2-line"></i> Khung / Viền Avatar & Kích Thước</span>
                             </div>
 
+                            <!-- Live Mini Preview -->
                             <div class="adm-frame-stage">
                                 <div class="adm-stage-avt">
                                     <img class="adm-stage-photo" id="admStagePhoto" src="https://i.imgur.com/4h1h9Mt.jpeg" alt="" referrerpolicy="no-referrer">
@@ -1462,6 +1748,7 @@
                                 </div>
                             </div>
 
+                            <!-- Frame Presets -->
                             <div class="adm-grid-3" id="admFramePresetGrid">
                                 <button class="adm-tile active" data-frame-preset="vien" type="button">
                                     <span class="adm-tile-thumb"><img src="https://azerst-image-vn.vercel.app/images/vien.png" alt="Viền mới" referrerpolicy="no-referrer"></span>
@@ -1477,6 +1764,7 @@
                                 </button>
                             </div>
 
+                            <!-- Resizable Frame Size Control -->
                             <div class="adm-slider-box">
                                 <div class="adm-slider-head">
                                     <span>Kích thước khung viền (To / Nhỏ)</span>
@@ -1495,6 +1783,7 @@
                                 </div>
                             </div>
 
+                            <!-- Upload / URL Frame -->
                             <div>
                                 <span class="adm-label">Thay viền bằng tải ảnh PNG hoặc dán link URL</span>
                                 <div class="adm-row" style="margin-bottom:8px">
@@ -1508,6 +1797,7 @@
                                 </div>
                             </div>
 
+                            <!-- Frame FX Style -->
                             <div>
                                 <span class="adm-label">Hiệu ứng động của viền</span>
                                 <div class="adm-grid-2" id="admFrameFxGrid">
@@ -1519,6 +1809,7 @@
                             </div>
                         </div>
 
+                        <!-- Cover Banner Card (No X/Y Position Sliders) -->
                         <div class="adm-card">
                             <div class="adm-card-head">
                                 <span class="adm-card-title"><i class="ri-gallery-upload-line"></i> Ảnh Bìa Sau AVT</span>
@@ -1633,10 +1924,6 @@
                                 <label class="adm-switch"><input type="checkbox" id="admFxChaseToggle" checked><span class="adm-switch-track"></span></label>
                             </div>
                             <div class="adm-switch-row">
-                                <div class="adm-switch-info"><strong>Thanh huy hiệu biểu tượng</strong><span>Hàng icon VIP dưới tên hiển thị</span></div>
-                                <label class="adm-switch"><input type="checkbox" id="admShowBadgeToggle" checked><span class="adm-switch-track"></span></label>
-                            </div>
-                            <div class="adm-switch-row">
                                 <div class="adm-switch-info"><strong>Thanh dán link nhạc nhanh</strong><span>Ô dán link MP3 / YouTube ngoài trang chính</span></div>
                                 <label class="adm-switch"><input type="checkbox" id="admShowQuickAudioToggle" checked><span class="adm-switch-track"></span></label>
                             </div>
@@ -1652,12 +1939,11 @@
                         <div class="adm-card">
                             <div class="adm-card-head">
                                 <span class="adm-card-title"><i class="ri-bank-line"></i> Quản Lý Ngân Hàng & VietQR</span>
-                                <button class="adm-btn sm" id="admResetBanksBtn" type="button"><i class="ri-restart-line"></i> Mặc định</button>
                             </div>
                             <div class="adm-list" id="admBankList"></div>
 
                             <div style="border-top:1px solid var(--adm-border);padding-top:10px;display:flex;flex-direction:column;gap:8px">
-                                <span class="adm-label" id="admBankFormLabel" style="margin-bottom:0">Thêm tài khoản ngân hàng mới (Tự tạo mã VietQR)</span>
+                                <span class="adm-label" style="margin-bottom:0">Thêm tài khoản ngân hàng mới (Tự tạo mã VietQR)</span>
                                 <div class="adm-grid-2">
                                     <select class="adm-select" id="admBankPresetSelect">
                                         <option value="970407|Techcombank|#e11d48">Techcombank</option>
@@ -1670,11 +1956,6 @@
                                         <option value="970432|VPBank|#16a34a">VPBank</option>
                                         <option value="970403|Sacombank|#0ea5e9">Sacombank</option>
                                         <option value="970405|Agribank|#b91c1c">Agribank</option>
-                                        <option value="970441|VIB|#f97316">VIB</option>
-                                        <option value="970437|HDBank|#dc2626">HDBank</option>
-                                        <option value="970448|OCB|#15803d">OCB</option>
-                                        <option value="970443|SHB|#ea580c">SHB</option>
-                                        <option value="970426|MSB|#d97706">MSB</option>
                                     </select>
                                     <input class="adm-input" id="admBankStkInput" type="text" placeholder="Số tài khoản..." data-allow-copy="1">
                                 </div>
@@ -1682,27 +1963,19 @@
                                     <input class="adm-input" id="admBankOwnerInput" type="text" placeholder="Tên chủ TK (VIẾT HOA)..." data-allow-copy="1">
                                     <input class="adm-input" id="admBankContentInput" type="text" placeholder="Nội dung CK..." data-allow-copy="1">
                                 </div>
-                                <div class="adm-row">
-                                    <button class="adm-btn primary" id="admAddBankBtn" type="button"><i class="ri-add-circle-line"></i> Thêm ngân hàng</button>
-                                    <button class="adm-btn compact" id="admCancelBankEditBtn" type="button" style="display:none">Hủy sửa</button>
-                                </div>
+                                <button class="adm-btn primary" id="admAddBankBtn" type="button"><i class="ri-add-circle-line"></i> Thêm ngân hàng</button>
                             </div>
                         </div>
 
                         <div class="adm-card">
                             <div class="adm-card-head">
                                 <span class="adm-card-title"><i class="ri-disc-line"></i> Danh Sách Nhạc MP3</span>
-                                <button class="adm-btn sm" id="admResetTracksBtn" type="button"><i class="ri-restart-line"></i> Mặc định</button>
                             </div>
                             <div class="adm-grid-2">
                                 <input class="adm-input" id="admTrackTitleInput" type="text" placeholder="Tên bài hát (tùy chọn)..." data-allow-copy="1">
                                 <input class="adm-input" id="admTrackUrlInput" type="url" placeholder="Link .mp3 (GitHub/URL)..." data-allow-copy="1">
                             </div>
-                            <div class="adm-row">
-                                <button class="adm-btn primary" id="admTrackAddBtn" type="button"><i class="ri-music-2-line"></i> Thêm từ URL</button>
-                                <button class="adm-btn compact" id="admTrackUploadBtn" type="button" title="Phát file MP3 từ thiết bị (chỉ trong phiên hiện tại)"><i class="ri-upload-2-line"></i> Tải MP3</button>
-                            </div>
-                            <input type="file" id="admTrackFileInput" accept="audio/*" hidden>
+                            <button class="adm-btn primary" id="admTrackAddBtn" type="button"><i class="ri-music-2-line"></i> Thêm vào danh sách phát</button>
                             <div class="adm-list" id="playlist"></div>
                         </div>
                     </div>
@@ -1760,11 +2033,12 @@
     </div>
 
     <audio id="directAudio" preload="metadata" playsinline></audio>
+    <div id="ytAudioHost" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0.001;pointer-events:none;overflow:hidden;" aria-hidden="true"></div>
 
     <script>
         (function () {
             /* ================================================================
-               1. CONSTANTS, SAFE STORAGE & HELPERS
+               1. CONSTANTS & STATE STORE
                ================================================================ */
             const FALLBACK_COVER = 'https://i.imgur.com/YRViTbO.jpeg';
             const DEFAULT_AVATAR_URL = 'https://i.imgur.com/4h1h9Mt.jpeg';
@@ -1776,17 +2050,6 @@
             const STATE_KEY = 'vb_profile_state_v3';
             const PLAYLIST_KEY = 'vb_mp3_playlist_v3';
             const BANKS_KEY = 'vb_banks_list_v3';
-
-            const WEATHER_CITIES = {
-                hcm: { name: 'TP. Hồ Chí Minh', lat: 10.8231, lon: 106.6297 },
-                hanoi: { name: 'Hà Nội', lat: 21.0285, lon: 105.8542 },
-                hungyen: { name: 'Hưng Yên', lat: 20.6464, lon: 106.0511 },
-                danang: { name: 'Đà Nẵng', lat: 16.0544, lon: 108.2022 },
-                haiphong: { name: 'Hải Phòng', lat: 20.8449, lon: 106.6881 },
-                cantho: { name: 'Cần Thơ', lat: 10.0452, lon: 105.7469 },
-                nhatrang: { name: 'Nha Trang', lat: 12.2388, lon: 109.1967 },
-                dalat: { name: 'Đà Lạt', lat: 11.9404, lon: 108.4583 }
-            };
 
             const FRAME_PRESETS = {
                 vien: 'https://azerst-image-vn.vercel.app/images/vien.png',
@@ -1813,24 +2076,6 @@
                 { type: 'audio', src: 'https://nguyensson.github.io/ngsonn/nguoi-dung.mp3', title: 'Người Dưng', author: 'GitHub MP3', cover: FALLBACK_COVER }
             ];
 
-            function safeStorageGet(store, key) {
-                try { return store.getItem(key); } catch (_) { return null; }
-            }
-            function safeStorageSet(store, key, val) {
-                try { store.setItem(key, val); return true; } catch (_) { return false; }
-            }
-            function safeStorageRemove(store, key) {
-                try { store.removeItem(key); } catch (_) {}
-            }
-            function escHtml(str) {
-                return String(str == null ? '' : str)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
-            }
-
             function makeDefaultState() {
                 return {
                     theme: 'dark',
@@ -1843,8 +2088,6 @@
                     profile: {
                         name: 'Văn Bắc',
                         location: 'Việt Nam',
-                        weatherCity: 'hcm',
-                        footerText: '© 2026 Văn Bắc · Bio Profile',
                         verified: true,
                         showStatusCard: true,
                         handle: 'vbazz',
@@ -1854,23 +2097,17 @@
                         zaloUrl: 'https://zalo.me/0396173650',
                         tiktokUrl: 'https://www.tiktok.com/@ngson666?_r=1&_t=ZS-9CK2MybqLCe',
                         messUrl: 'https://m.me/ngson2178',
-                        igUrl: '',
-                        ytUrl: '',
-                        teleUrl: '',
-                        githubUrl: '',
                         bioLines: ['I really like website design 🎨', 'Hello Everybody 👋🏻', 'My name is Văn Bắc.']
                     },
                     fx: {
                         rain: true,
                         bokeh: true,
                         chase: true,
-                        showBadges: true,
                         showQuickAudio: true,
                         showBanks: true
                     },
                     trackIndex: 0,
                     repeatOne: false,
-                    shuffle: false,
                     volume: 1
                 };
             }
@@ -1881,7 +2118,7 @@
 
             function loadPersistedData() {
                 try {
-                    const raw = safeStorageGet(localStorage, STATE_KEY);
+                    const raw = localStorage.getItem(STATE_KEY);
                     if (raw) {
                         const p = JSON.parse(raw);
                         const d = makeDefaultState();
@@ -1897,31 +2134,28 @@
                     }
                 } catch (_) {}
                 try {
-                    const rb = safeStorageGet(localStorage, BANKS_KEY);
+                    const rb = localStorage.getItem(BANKS_KEY);
                     if (rb) {
                         const pb = JSON.parse(rb);
                         if (Array.isArray(pb)) banks = pb;
                     }
                 } catch (_) {}
                 try {
-                    const rt = safeStorageGet(localStorage, PLAYLIST_KEY);
+                    const rt = localStorage.getItem(PLAYLIST_KEY);
                     if (rt !== null) {
                         const pt = JSON.parse(rt);
-                        if (Array.isArray(pt)) tracks = pt.filter(function (t) { return t && t.type !== 'yt' && !String(t.src || '').startsWith('blob:'); });
+                        if (Array.isArray(pt)) tracks = pt.filter(function (t) { return t && (t.src || t.videoId); });
                     }
                 } catch (_) {}
             }
             loadPersistedData();
 
-            function saveState() { safeStorageSet(localStorage, STATE_KEY, JSON.stringify(state)); }
-            function saveBanks() { safeStorageSet(localStorage, BANKS_KEY, JSON.stringify(banks)); }
-            function saveTracks() {
-                const persistable = tracks.filter(function (t) { return t && !String(t.src || '').startsWith('blob:'); });
-                safeStorageSet(localStorage, PLAYLIST_KEY, JSON.stringify(persistable));
-            }
+            function saveState() { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {} }
+            function saveBanks() { try { localStorage.setItem(BANKS_KEY, JSON.stringify(banks)); } catch (_) {} }
+            function saveTracks() { try { localStorage.setItem(PLAYLIST_KEY, JSON.stringify(tracks)); } catch (_) {} }
 
             /* ================================================================
-               2. TOAST, CLIPBOARD FALLBACK & COPY PROTECTION
+               2. TOAST & COPY PROTECTION
                ================================================================ */
             const toastEl = document.getElementById('toastMsg');
             const toastTextEl = document.getElementById('toastText');
@@ -1951,28 +2185,9 @@
                 });
             }
 
-            function fallbackExecCopy(text) {
-                try {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    ta.setAttribute('readonly', '');
-                    ta.dataset.allowCopy = '1';
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    ta.style.left = '-9999px';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                } catch (_) {}
-            }
-
             function copyText(text, label) {
-                const str = String(text || '');
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(str).catch(function () { fallbackExecCopy(str); });
-                } else {
-                    fallbackExecCopy(str);
+                    navigator.clipboard.writeText(text).catch(function () {});
                 }
                 showToast('Đã sao chép ' + label);
             }
@@ -2000,19 +2215,6 @@
                     e.preventDefault();
                 }
             }, { capture: true });
-
-            /* Share Profile Button */
-            document.getElementById('shareProfileBtn').addEventListener('click', function () {
-                const shareUrl = location.href && /^https?:/i.test(location.href) ? location.href : (state.profile.fbUrl || DEFAULT_FB_URL);
-                const shareTitle = (state.profile.name || 'Văn Bắc') + ' | Bio Profile';
-                if (navigator.share) {
-                    navigator.share({ title: shareTitle, text: 'Xem trang Bio của ' + (state.profile.name || 'Văn Bắc'), url: shareUrl }).catch(function () {
-                        copyText(shareUrl, 'liên kết Bio');
-                    });
-                } else {
-                    copyText(shareUrl, 'liên kết Bio');
-                }
-            });
 
             /* ================================================================
                3. CANVAS FX (BOKEH & RAIN)
@@ -2087,8 +2289,11 @@
             /* ================================================================
                4. WEATHER, LIVE VIEWS, CLOCK, BORDER CHASE, VERIFIED SPRITE
                ================================================================ */
-            const WeatherModule = (function () {
+            (function initWeather() {
                 const textEl = document.getElementById('weatherText'), iconEl = document.getElementById('weatherIcon'), badgeEl = document.getElementById('weatherBadge');
+                if (!textEl || !iconEl) return;
+                const cacheKey = 'vb_hcm_weather_v1';
+                const endpoint = 'https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297&current=temperature_2m,weather_code&timezone=Asia%2FHo_Chi_Minh';
                 function mapWeather(code) {
                     const c = Number(code);
                     if (c === 0) return { label: 'Quang đãng', icon: 'ri-sun-line' };
@@ -2101,26 +2306,15 @@
                     if (c >= 95) return { label: 'Dông', icon: 'ri-thunderstorms-line' };
                     return { label: 'Có mây', icon: 'ri-sun-cloudy-line' };
                 }
-                function getCity() {
-                    const key = (state.profile && state.profile.weatherCity) || 'hcm';
-                    return WEATHER_CITIES[key] || WEATHER_CITIES.hcm;
-                }
-                function renderWeather(temp, code, cityName) {
-                    if (!textEl || !iconEl || !Number.isFinite(Number(temp))) return;
+                function renderWeather(temp, code) {
+                    if (!Number.isFinite(Number(temp))) return;
                     const rounded = Math.round(Number(temp)), info = mapWeather(code);
                     textEl.textContent = rounded + '°C'; iconEl.className = info.icon;
-                    if (badgeEl) badgeEl.title = cityName + ': ' + rounded + '°C · ' + info.label;
+                    if (badgeEl) badgeEl.title = 'TP. Hồ Chí Minh: ' + rounded + '°C · ' + info.label;
                 }
+                try { const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null'); if (cached && Number.isFinite(Number(cached.temp))) renderWeather(cached.temp, cached.code); } catch (_) {}
                 async function fetchWeather() {
-                    if (!textEl || !iconEl || document.hidden) return;
-                    const cityKey = (state.profile && state.profile.weatherCity) || 'hcm';
-                    const city = getCity();
-                    const cacheKey = 'vb_weather_' + cityKey + '_v2';
-                    try {
-                        const cached = JSON.parse(safeStorageGet(localStorage, cacheKey) || 'null');
-                        if (cached && Number.isFinite(Number(cached.temp))) renderWeather(cached.temp, cached.code, city.name);
-                    } catch (_) {}
-                    const endpoint = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon + '&current=temperature_2m,weather_code&timezone=Asia%2FHo_Chi_Minh';
+                    if (document.hidden) return;
                     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
                     const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
                     try {
@@ -2128,14 +2322,12 @@
                         if (!res.ok) throw new Error('HTTP ' + res.status);
                         const data = await res.json(), cur = data && data.current;
                         if (!cur || !Number.isFinite(Number(cur.temperature_2m))) return;
-                        renderWeather(cur.temperature_2m, cur.weather_code, city.name);
-                        safeStorageSet(localStorage, cacheKey, JSON.stringify({ temp: cur.temperature_2m, code: cur.weather_code, updatedAt: Date.now() }));
+                        renderWeather(cur.temperature_2m, cur.weather_code);
+                        try { localStorage.setItem(cacheKey, JSON.stringify({ temp: cur.temperature_2m, code: cur.weather_code, updatedAt: Date.now() })); } catch (_) {}
                     } catch (_) {} finally { if (timer) clearTimeout(timer); }
                 }
-                fetchWeather();
-                setInterval(fetchWeather, 600000);
+                fetchWeather(); setInterval(fetchWeather, 600000);
                 document.addEventListener('visibilitychange', function () { if (!document.hidden) fetchWeather(); });
-                return { refresh: fetchWeather };
             })();
 
             (function initLiveViews() {
@@ -2145,8 +2337,8 @@
                 const baseFallback = Math.max(214, Number(viewEl.textContent) || 214);
                 let lastRenderedText = '';
                 function triggerJumpPulse() { viewEl.classList.remove('view-pulse'); void viewEl.offsetWidth; viewEl.classList.add('view-pulse'); setTimeout(function () { viewEl.classList.remove('view-pulse'); }, 600); }
-                function readLocalCount() { const v = Number(safeStorageGet(localStorage, localKey)); return Number.isFinite(v) && v >= baseFallback ? v : baseFallback; }
-                function writeLocalCount(val) { safeStorageSet(localStorage, localKey, String(val)); }
+                function readLocalCount() { try { const v = Number(localStorage.getItem(localKey)); return Number.isFinite(v) && v >= baseFallback ? v : baseFallback; } catch (_) { return baseFallback; } }
+                function writeLocalCount(val) { try { localStorage.setItem(localKey, String(val)); } catch (_) {} }
                 function renderCount(val, forcePulse) {
                     const num = Number(val); if (!Number.isFinite(num) || num < 0) return;
                     const formatted = Math.floor(num).toLocaleString('vi-VN'), changed = formatted !== lastRenderedText;
@@ -2175,12 +2367,12 @@
                         renderCount(localVal, false); return false;
                     } finally { if (timer) clearTimeout(timer); }
                 }
-                let countedThisSession = safeStorageGet(sessionStorage, sessionKey) === '1';
+                let countedThisSession = false; try { countedThisSession = sessionStorage.getItem(sessionKey) === '1'; } catch (_) {}
                 renderCount(readLocalCount(), false);
                 async function pollCounter() {
                     if (document.hidden) return;
                     const needUp = !countedThisSession; await fetchCounter(needUp);
-                    if (needUp) { countedThisSession = true; safeStorageSet(sessionStorage, sessionKey, '1'); }
+                    if (needUp) { countedThisSession = true; try { sessionStorage.setItem(sessionKey, '1'); } catch (_) {} }
                 }
                 pollCounter(); setInterval(pollCounter, 10000);
                 document.addEventListener('visibilitychange', function () { if (!document.hidden) fetchCounter(false); });
@@ -2208,21 +2400,36 @@
             (function initVerifiedSprite() {
                 const slot = document.getElementById('verifiedSlot'), ticks = document.querySelectorAll('.verified-tick-img');
                 if (!ticks.length) return;
-                const totalFrames = 20, frameSpeed = 50, basePath = 'https://nguyensson.github.io/ngsonn/', probe = new Image();
-                let available = false, loadedCount = 0; const images = [];
+                const totalFrames = 20, frameSpeed = 125, pauseAfterSweep = 2600, basePath = 'https://nguyensson.github.io/ngsonn/', probe = new Image();
+                let available = false, loadedCount = 0, frame = 0; const images = [];
+                function scheduleNext() {
+                    const delay = (frame === 0) ? pauseAfterSweep : frameSpeed;
+                    setTimeout(stepVerified, delay);
+                }
+                function stepVerified() {
+                    if (!available || document.hidden || loadedCount < totalFrames) {
+                        setTimeout(stepVerified, 300);
+                        return;
+                    }
+                    const currentImg = images[frame];
+                    if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
+                        ticks.forEach(function (tick) { tick.src = currentImg.src; });
+                    }
+                    frame = (frame + 1) % totalFrames;
+                    scheduleNext();
+                }
                 probe.onload = function () {
                     available = true; if (slot) slot.classList.remove('use-fallback');
-                    for (let i = 0; i < totalFrames; i++) { const img = new Image(); img.decoding = 'async'; img.onload = function () { loadedCount++; }; img.src = basePath + 'tick_' + i + '.png'; images.push(img); }
+                    for (let i = 0; i < totalFrames; i++) {
+                        const img = new Image(); img.decoding = 'async';
+                        img.onload = function () { loadedCount++; };
+                        img.src = basePath + 'tick_' + i + '.png';
+                        images.push(img);
+                    }
+                    setTimeout(stepVerified, 900);
                 };
                 probe.onerror = function () { if (slot) slot.classList.add('use-fallback'); };
                 probe.src = basePath + 'tick_0.png';
-                let frame = 0;
-                setInterval(function () {
-                    if (!available || document.hidden || loadedCount < totalFrames) return;
-                    const currentImg = images[frame];
-                    if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) ticks.forEach(function (tick) { tick.src = currentImg.src; });
-                    frame = (frame + 1) % totalFrames;
-                }, frameSpeed);
             })();
 
             function tickClock() {
@@ -2232,7 +2439,7 @@
             }
             tickClock(); setInterval(tickClock, 1000);
 
-            /* Typewriter Bio (XSS-safe) */
+            /* Typewriter Bio */
             let lIdx = 0, cIdx = 0, isDel = false, typeTimer = null;
             function restartTypewriter() { clearTimeout(typeTimer); lIdx = 0; cIdx = 0; isDel = false; typeStep(); }
             function typeStep() {
@@ -2242,11 +2449,11 @@
                 const chars = Array.from(String(lines[lIdx] || ''));
                 if (!isDel) {
                     cIdx = Math.min(cIdx + 1, chars.length);
-                    el.innerHTML = '<span>' + escHtml(chars.slice(0, cIdx).join('')) + '</span><span class="typed-cursor">|</span>';
+                    el.innerHTML = '<span>' + chars.slice(0, cIdx).join('') + '</span><span class="typed-cursor">|</span>';
                     if (cIdx === chars.length) { isDel = true; typeTimer = setTimeout(typeStep, 1750); return; }
                 } else {
                     cIdx = Math.max(cIdx - 1, 0);
-                    el.innerHTML = '<span>' + escHtml(chars.slice(0, cIdx).join('')) + '</span><span class="typed-cursor">|</span>';
+                    el.innerHTML = '<span>' + chars.slice(0, cIdx).join('') + '</span><span class="typed-cursor">|</span>';
                     if (cIdx === 0) { isDel = false; lIdx = (lIdx + 1) % lines.length; }
                 }
                 typeTimer = setTimeout(typeStep, isDel ? 34 : 68);
@@ -2274,38 +2481,12 @@
                 avatarFrameImgEl.addEventListener('load', function () { if (state.frame && state.frame.src) avatarFrameImgEl.classList.remove('hidden'); });
             }
 
-            /* Image error fallbacks */
-            function bindImgFallback(id, fallbackUrl) {
-                const el = document.getElementById(id);
-                if (!el) return;
-                el.addEventListener('error', function () {
-                    if (el.dataset.fbApplied !== '1' && el.src !== fallbackUrl) {
-                        el.dataset.fbApplied = '1';
-                        el.src = fallbackUrl;
-                    }
-                });
-                el.addEventListener('load', function () { el.dataset.fbApplied = '0'; });
-            }
-            bindImgFallback('avatarPhoto', DEFAULT_AVATAR_URL);
-            bindImgFallback('status247Avatar', DEFAULT_AVATAR_URL);
-            bindImgFallback('admAvtPreview', DEFAULT_AVATAR_URL);
-            bindImgFallback('admStagePhoto', DEFAULT_AVATAR_URL);
-            bindImgFallback('coverBannerImg', DEFAULT_COVER_URL);
-            bindImgFallback('miniCover', FALLBACK_COVER);
-
             function applyProfileUI(restartBio) {
                 const p = state.profile;
                 document.getElementById('profileDisplayName').textContent = p.name || 'Văn Bắc';
                 document.title = (p.name || 'Văn Bắc') + ' | PROFILE';
                 document.getElementById('profileLocationText').textContent = p.location || 'Việt Nam';
                 document.getElementById('verifiedSlot').classList.toggle('hidden', p.verified === false);
-
-                const footerEl = document.getElementById('profileFooter');
-                if (footerEl) {
-                    const ft = String(p.footerText || '').trim();
-                    footerEl.textContent = ft;
-                    footerEl.classList.toggle('hidden', !ft);
-                }
 
                 const card247 = document.getElementById('status247Card');
                 card247.classList.toggle('hidden', p.showStatusCard === false);
@@ -2320,11 +2501,7 @@
                     ['socialFbLink', p.fbUrl],
                     ['socialZaloLink', p.zaloUrl],
                     ['socialTiktokLink', p.tiktokUrl],
-                    ['socialMessLink', p.messUrl],
-                    ['socialIgLink', p.igUrl],
-                    ['socialYtLink', p.ytUrl],
-                    ['socialTeleLink', p.teleUrl],
-                    ['socialGithubLink', p.githubUrl]
+                    ['socialMessLink', p.messUrl]
                 ];
                 socialMap.forEach(function (pair) {
                     const el = document.getElementById(pair[0]);
@@ -2393,6 +2570,7 @@
                 const metaTheme = document.querySelector('meta[name="theme-color"]');
                 if (metaTheme) metaTheme.setAttribute('content', isLight ? '#eef2f7' : '#090a0f');
 
+                // Chase accent color
                 const acc = ACCENT_MAP[state.accent];
                 if (acc) {
                     document.documentElement.style.setProperty('--chase-color', acc[0]);
@@ -2402,6 +2580,7 @@
                     document.documentElement.style.removeProperty('--chase-secondary');
                 }
 
+                // Backgrounds
                 const bgLayer = document.getElementById('bgLayer');
                 const bgCustomLayer = document.getElementById('bgCustomLayer');
                 const presets = isLight ? bgPresetsLight : bgPresetsDark;
@@ -2420,33 +2599,141 @@
                 document.documentElement.style.setProperty('--bg-img-dim', String(cbg.dim));
                 document.documentElement.style.setProperty('--bg-img-blur', cbg.blur + 'px');
 
+                // Visual FX & Sections toggles
                 document.body.classList.toggle('fx-no-rain', !state.fx.rain);
                 document.body.classList.toggle('fx-no-bokeh', !state.fx.bokeh);
                 document.body.classList.toggle('fx-no-chase', !state.fx.chase);
-                document.getElementById('badgePill').classList.toggle('hidden', state.fx.showBadges === false);
                 document.getElementById('quickAudioBar').classList.toggle('hidden', !state.fx.showQuickAudio);
                 document.getElementById('bankSection').classList.toggle('hidden', !state.fx.showBanks);
             }
 
             /* ================================================================
-               6. BANKS & QR MODAL
+               6. BANKS & QR MODAL (SAVE QR + VIETQR BANK APP DEEPLINK)
                ================================================================ */
+            const BANK_BIN_TO_CODE = {
+                '970407': 'tcb', '970418': 'bidv', '970422': 'mb', '970436': 'vcb',
+                '970415': 'icb', '970416': 'acb', '970423': 'tpb', '970432': 'vpb',
+                '970403': 'stb', '970405': 'vba', '970448': 'ocb', '970441': 'vib-2',
+                '970443': 'shb', '970449': 'lpb', '970437': 'hdb', '546034': 'cake',
+                '963388': 'timo', '970426': 'msb'
+            };
+            const BANK_APP_LIST = [
+                { id: 'mb', name: 'MB Bank' },
+                { id: 'vcb', name: 'Vietcombank' },
+                { id: 'tcb', name: 'Techcombank' },
+                { id: 'bidv', name: 'BIDV' },
+                { id: 'icb', name: 'VietinBank' },
+                { id: 'acb', name: 'ACB' },
+                { id: 'tpb', name: 'TPBank' },
+                { id: 'vpb', name: 'VPBank' },
+                { id: 'vba', name: 'Agribank' },
+                { id: 'stb', name: 'Sacombank' },
+                { id: 'ocb', name: 'OCB' },
+                { id: 'cake', name: 'CAKE' }
+            ];
+
             const qrModal = document.getElementById('qrModal');
+            const qrModalImg = document.getElementById('qrModalImg');
+            const qrTapHint = document.getElementById('qrTapHint');
+            const qrModalContent = document.getElementById('qrModalContent');
+            const saveQrModalBtn = document.getElementById('saveQrModalBtn');
+            const openBankAppBtn = document.getElementById('openBankAppBtn');
+            const qrBankPicker = document.getElementById('qrBankPicker');
+            const qrBankGrid = document.getElementById('qrBankGrid');
             let activeQrBank = null;
-            let activeQrUrl = '';
+
+            function buildBankDeeplink(bankObj, senderAppId) {
+                const recipCode = BANK_BIN_TO_CODE[String(bankObj.bankBin || '').trim()] || String(bankObj.bankBin || '').trim();
+                const appCode = senderAppId || recipCode || 'mb';
+                const q = new URLSearchParams({
+                    app: appCode,
+                    ba: String(bankObj.stk || '').trim() + '@' + recipCode,
+                    tn: String(bankObj.content || '').trim(),
+                    bn: String(bankObj.owner || '').trim()
+                });
+                return 'https://dl.vietqr.io/pay?' + q.toString();
+            }
+
+            async function saveCurrentQrImage() {
+                if (!activeQrBank) return;
+                const safeName = String(activeQrBank.badge || 'Bank').replace(/[^a-zA-Z0-9]+/g, '_');
+                const filename = 'QR-' + safeName + '-' + activeQrBank.stk + '.png';
+                try {
+                    const res = await fetch(activeQrBank.qrUrl, { mode: 'cors' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const blob = await res.blob();
+                    const objUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = objUrl;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(function () { URL.revokeObjectURL(objUrl); }, 1500);
+                    showToast('Đã lưu ảnh mã QR ' + activeQrBank.badge);
+                } catch (_) {
+                    const a = document.createElement('a');
+                    a.href = activeQrBank.qrUrl;
+                    a.download = filename;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    showToast('Đã mở ảnh QR — giữ vào ảnh để lưu');
+                }
+            }
+
+            function launchBankApp(bankObj, senderAppId, appLabel) {
+                if (!bankObj) return;
+                const link = buildBankDeeplink(bankObj, senderAppId);
+                if (navigator.clipboard && navigator.clipboard.writeText && bankObj.content) {
+                    navigator.clipboard.writeText(bankObj.content).catch(function () {});
+                }
+                showToast('Đang chuyển sang ' + (appLabel || bankObj.badge) + ' (' + bankObj.content + ')');
+                window.location.href = link;
+            }
+
+            function renderBankPickerChips(bankObj) {
+                if (!qrBankGrid || !bankObj) return;
+                qrBankGrid.innerHTML = '';
+                const recipCode = BANK_BIN_TO_CODE[String(bankObj.bankBin || '').trim()] || '';
+                const ordered = BANK_APP_LIST.slice().sort(function (a, b) {
+                    return (a.id === recipCode ? -1 : b.id === recipCode ? 1 : 0);
+                });
+                ordered.forEach(function (app) {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'qr-bank-app-chip' + (app.id === recipCode ? ' recommended' : '');
+                    chip.textContent = app.name;
+                    chip.addEventListener('click', function () { launchBankApp(bankObj, app.id, app.name); });
+                    qrBankGrid.appendChild(chip);
+                });
+            }
+
+            function openQrModalForBank(b, qrUrl, expandPicker) {
+                activeQrBank = Object.assign({}, b, { qrUrl: qrUrl });
+                document.getElementById('qrModalTitle').textContent = b.badge;
+                qrModalImg.src = qrUrl;
+                document.getElementById('qrModalStk').textContent = 'STK: ' + b.stk;
+                document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + b.owner;
+                if (qrModalContent) qrModalContent.innerHTML = 'Nội dung CK: <strong>' + (b.content || '') + '</strong>';
+                renderBankPickerChips(activeQrBank);
+                if (qrBankPicker) qrBankPicker.classList.toggle('open', !!expandPicker);
+                qrModal.classList.add('open');
+            }
 
             document.getElementById('closeQrModalBtn').addEventListener('click', function () { qrModal.classList.remove('open'); });
             qrModal.addEventListener('click', function (e) { if (e.target === qrModal) qrModal.classList.remove('open'); });
-            document.getElementById('qrModalCopyStkBtn').addEventListener('click', function () {
-                if (activeQrBank) copyText(activeQrBank.stk, 'STK ' + activeQrBank.badge);
-            });
-            document.getElementById('qrModalCopyContentBtn').addEventListener('click', function () {
-                if (activeQrBank) copyText(activeQrBank.content, 'nội dung CK');
-            });
-            document.getElementById('qrModalDownloadBtn').addEventListener('click', function () {
-                if (!activeQrUrl) return;
-                window.open(activeQrUrl, '_blank', 'noopener');
-            });
+            if (qrModalImg) qrModalImg.addEventListener('click', saveCurrentQrImage);
+            if (qrTapHint) qrTapHint.addEventListener('click', saveCurrentQrImage);
+            if (saveQrModalBtn) saveQrModalBtn.addEventListener('click', saveCurrentQrImage);
+            if (openBankAppBtn) {
+                openBankAppBtn.addEventListener('click', function () {
+                    if (!activeQrBank) return;
+                    if (qrBankPicker) qrBankPicker.classList.toggle('open');
+                });
+            }
 
             function renderBanks() {
                 const bankListEl = document.getElementById('bankList');
@@ -2454,37 +2741,13 @@
                 bankListEl.innerHTML = '';
                 banks.forEach(function (b) {
                     const params = new URLSearchParams({ accountName: b.owner, addInfo: b.content }).toString();
-                    const qrUrl = 'https://img.vietqr.io/image/' + encodeURIComponent(b.bankBin) + '-' + encodeURIComponent(b.stk) + '-compact2.png?' + params;
+                    const qrUrl = 'https://img.vietqr.io/image/' + b.bankBin + '-' + b.stk + '-compact2.png?' + params;
                     const card = document.createElement('div');
                     card.className = 'bank-card';
-                    card.innerHTML =
-                        '<div class="bank-top">' +
-                            '<span class="bank-badge" style="background:' + escHtml(b.badgeColor) + '">' + escHtml(b.badge) + '</span>' +
-                            '<div class="bank-actions">' +
-                                '<button class="pill-btn btn-qr" type="button">QR</button>' +
-                                '<button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="bank-body">' +
-                            '<div class="bank-info">' +
-                                '<div class="stk-line">STK: ' + escHtml(b.stk) + '</div>' +
-                                '<div class="bank-sub-line">Tên TK: <strong>' + escHtml(b.owner) + '</strong></div>' +
-                                '<div class="bank-sub-line">Nội dung: <strong>' + escHtml(b.content) + '</strong></div>' +
-                            '</div>' +
-                            '<div class="qr-box"><img src="' + escHtml(qrUrl) + '" alt="QR ' + escHtml(b.badge) + '" referrerpolicy="no-referrer"></div>' +
-                        '</div>';
-                    function openQr() {
-                        activeQrBank = b;
-                        activeQrUrl = qrUrl;
-                        document.getElementById('qrModalTitle').textContent = b.badge;
-                        document.getElementById('qrModalImg').src = qrUrl;
-                        document.getElementById('qrModalStk').textContent = 'STK: ' + b.stk;
-                        document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + b.owner;
-                        document.getElementById('qrModalContent').textContent = 'Nội dung: ' + b.content;
-                        qrModal.classList.add('open');
-                    }
-                    card.querySelector('.btn-qr').addEventListener('click', openQr);
-                    card.querySelector('.qr-box').addEventListener('click', openQr);
+                    card.innerHTML = '<div class="bank-top"><span class="bank-badge" style="background:' + b.badgeColor + '">' + b.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div><div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + b.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + b.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + b.content + '</strong></div></div><div class="qr-box" title="Bấm để xem & lưu ảnh QR"><img src="' + qrUrl + '" alt="QR" referrerpolicy="no-referrer"></div></div><div class="bank-transfer-row"><button class="bank-transfer-btn btn-transfer" type="button"><i class="ri-bank-line"></i> Chuyển sang ngân hàng <i class="ri-arrow-right-up-line"></i></button></div>';
+                    card.querySelector('.btn-qr').addEventListener('click', function () { openQrModalForBank(b, qrUrl, false); });
+                    card.querySelector('.qr-box').addEventListener('click', function () { openQrModalForBank(b, qrUrl, false); });
+                    card.querySelector('.btn-transfer').addEventListener('click', function () { openQrModalForBank(b, qrUrl, true); });
                     card.querySelector('.btn-stk').addEventListener('click', function () { copyText(b.stk, 'STK'); });
                     bankListEl.appendChild(card);
                 });
@@ -2495,7 +2758,6 @@
                ================================================================ */
             const audioEl = document.getElementById('directAudio');
             const inlinePlayer = document.getElementById('inlinePlayer');
-            const shuffleBtn = document.getElementById('shuffleToggleBtn');
             const playBtn = document.getElementById('playToggleBtn');
             const prevBtn = document.getElementById('prevTrackBtn');
             const nextBtn = document.getElementById('nextTrackBtn');
@@ -2518,19 +2780,33 @@
             let vol = Math.min(Math.max(Number(state.volume), 0), 1); if (!Number.isFinite(vol)) vol = 1;
             let lastDeletedTrack = null;
 
+            let ytPlayer = null, ytReady = false, ytApiRequested = false, pendingYtId = null, activeYtId = '', ytPollTimer = null;
+
             function extractYouTubeId(raw) {
                 const s = String(raw || '').trim();
-                const m = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+                const m = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
                 if (m) return m[1];
                 return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
             }
             function syncQuickIcon() {
                 if (!quickAudioIcon || !quickAudioInput) return;
                 const isYt = !!extractYouTubeId(quickAudioInput.value);
-                quickAudioIcon.className = (isYt ? 'ri-external-link-line' : 'ri-music-2-fill') + ' quick-audio-icon';
-                quickAudioIcon.style.color = isYt ? '#fb7185' : '#38bdf8';
+                quickAudioIcon.className = (isYt ? 'ri-youtube-fill' : 'ri-music-2-fill') + ' quick-audio-icon';
+                quickAudioIcon.style.color = isYt ? '#ff4d4f' : '#38bdf8';
             }
             if (quickAudioInput) quickAudioInput.addEventListener('input', syncQuickIcon);
+
+            function syncYtVolume() {
+                if (!ytPlayer || !ytReady) return;
+                try {
+                    if (isMuted || vol === 0) {
+                        if (typeof ytPlayer.mute === 'function') ytPlayer.mute();
+                    } else {
+                        if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+                        if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(Math.round(vol * 100));
+                    }
+                } catch (_) {}
+            }
 
             function syncVolumeUI() {
                 const pct = isMuted ? 0 : Math.round(vol * 100);
@@ -2539,6 +2815,7 @@
                 else if (vol < 0.5) muteBtn.innerHTML = '<i class="ri-volume-down-line"></i>';
                 else muteBtn.innerHTML = '<i class="ri-volume-up-line"></i>';
                 audioEl.muted = isMuted; audioEl.volume = isMuted ? 0 : vol;
+                syncYtVolume();
             }
             function fmt(s) { if (!Number.isFinite(s) || s < 0) return '0:00'; const sec = Math.floor(s); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
             function updateSeek(c, d) {
@@ -2547,37 +2824,190 @@
                 seekSlider.style.setProperty('--seek-pct', (dur > 0 ? (cur / dur) * 100 : 0) + '%');
                 curEl.textContent = fmt(cur); durEl.textContent = fmt(dur);
             }
+            function stopYtPolling() { if (ytPollTimer) { clearInterval(ytPollTimer); ytPollTimer = null; } }
+            function startYtPolling() {
+                stopYtPolling();
+                ytPollTimer = setInterval(function () {
+                    const cur = tracks[currentTrack];
+                    if (!cur || cur.type !== 'yt' || !ytPlayer || !ytReady || isSeeking) return;
+                    try {
+                        const t = typeof ytPlayer.getCurrentTime === 'function' ? ytPlayer.getCurrentTime() : 0;
+                        const d = typeof ytPlayer.getDuration === 'function' ? ytPlayer.getDuration() : 0;
+                        if (d > 0) updateSeek(t, d);
+                    } catch (_) {}
+                }, 250);
+            }
             function syncPlayerIcons() {
                 inlinePlayer.classList.toggle('playing', isPlaying);
                 playBtn.innerHTML = isPlaying ? '<i class="ri-pause-fill"></i>' : '<i class="ri-play-fill"></i>';
-                shuffleBtn.classList.toggle('active', !!state.shuffle);
                 repeatBtn.classList.toggle('active', !!state.repeatOne);
                 repeatBtn.innerHTML = state.repeatOne ? '<i class="ri-repeat-one-line"></i>' : '<i class="ri-repeat-line"></i>';
                 syncVolumeUI();
             }
-            function stopAudio() { try { audioEl.pause(); } catch (_) {} isPlaying = false; }
+            function stopAudio() {
+                try { audioEl.pause(); } catch (_) {}
+                try { if (ytPlayer && ytReady && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (_) {}
+                stopYtPolling();
+                isPlaying = false;
+            }
             function applyTrackHeader(t) {
                 if (!t) { miniTitleEl.textContent = 'Chưa có bài nhạc'; miniCoverEl.src = FALLBACK_COVER; return; }
                 miniTitleEl.textContent = t.title || 'Bài hát';
                 miniCoverEl.src = t.cover || FALLBACK_COVER;
             }
+
+            function fetchYouTubeMeta(ytId, trackRef) {
+                try {
+                    fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId))
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (data) {
+                            if (!trackRef) return;
+                            if (data && data.title) {
+                                trackRef.title = data.title;
+                                if (data.author_name) trackRef.author = data.author_name + ' · YouTube';
+                            } else if (trackRef.title === 'Đang tải YouTube...') {
+                                trackRef.title = 'YouTube Audio (' + ytId + ')';
+                            }
+                            saveTracks();
+                            if (tracks[currentTrack] === trackRef) applyTrackHeader(trackRef);
+                            renderPlaylist();
+                        })
+                        .catch(function () {
+                            if (trackRef && trackRef.title === 'Đang tải YouTube...') {
+                                trackRef.title = 'YouTube Audio (' + ytId + ')';
+                                saveTracks();
+                                if (tracks[currentTrack] === trackRef) applyTrackHeader(trackRef);
+                                renderPlaylist();
+                            }
+                        });
+                } catch (_) {}
+            }
+
+            function createYouTubePlayer(initialVideoId) {
+                const host = document.getElementById('ytAudioHost');
+                if (!host || !window.YT || !window.YT.Player) return;
+                const vars = { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, playsinline: 1, rel: 0 };
+                if (location.protocol === 'http:' || location.protocol === 'https:') vars.origin = location.origin;
+                ytPlayer = new window.YT.Player('ytAudioHost', {
+                    height: '1',
+                    width: '1',
+                    videoId: initialVideoId || '',
+                    playerVars: vars,
+                    events: {
+                        onReady: function () {
+                            ytReady = true;
+                            syncYtVolume();
+                            const targetId = pendingYtId || initialVideoId;
+                            pendingYtId = null;
+                            if (targetId) {
+                                activeYtId = targetId;
+                                try {
+                                    ytPlayer.loadVideoById(targetId);
+                                    ytPlayer.playVideo();
+                                } catch (_) {}
+                            }
+                        },
+                        onStateChange: function (ev) {
+                            const cur = tracks[currentTrack];
+                            if (!cur || cur.type !== 'yt') return;
+                            const S = window.YT && window.YT.PlayerState ? window.YT.PlayerState : { ENDED: 0, PLAYING: 1, PAUSED: 2 };
+                            if (ev.data === S.PLAYING) {
+                                isPlaying = true;
+                                syncYtVolume();
+                                startYtPolling();
+                                try {
+                                    const vd = typeof ytPlayer.getVideoData === 'function' ? ytPlayer.getVideoData() : null;
+                                    if (vd && vd.title && (cur.title === 'Đang tải YouTube...' || cur.title === 'YouTube Audio')) {
+                                        cur.title = vd.title;
+                                        if (vd.author) cur.author = vd.author + ' · YouTube';
+                                        saveTracks();
+                                        applyTrackHeader(cur);
+                                    }
+                                } catch (_) {}
+                                syncPlayerIcons();
+                                renderPlaylist();
+                            } else if (ev.data === S.PAUSED) {
+                                isPlaying = false;
+                                stopYtPolling();
+                                syncPlayerIcons();
+                                renderPlaylist();
+                            } else if (ev.data === S.ENDED) {
+                                isPlaying = false;
+                                stopYtPolling();
+                                if (state.repeatOne) {
+                                    try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (_) {}
+                                } else if (tracks.length > 1) {
+                                    selectTrack(currentTrack + 1, true);
+                                } else {
+                                    syncPlayerIcons();
+                                    renderPlaylist();
+                                }
+                            }
+                        },
+                        onError: function () {
+                            isPlaying = false;
+                            stopYtPolling();
+                            syncPlayerIcons();
+                            renderPlaylist();
+                            showToast('Video YouTube này không hỗ trợ phát nhúng');
+                        }
+                    }
+                });
+            }
+
+            function playYouTubeAudio(videoId) {
+                try { audioEl.pause(); } catch (_) {}
+                pendingYtId = videoId;
+                if (ytPlayer && ytReady) {
+                    syncYtVolume();
+                    try {
+                        if (activeYtId === videoId && typeof ytPlayer.playVideo === 'function') {
+                            ytPlayer.playVideo();
+                        } else {
+                            activeYtId = videoId;
+                            ytPlayer.loadVideoById(videoId);
+                            ytPlayer.playVideo();
+                        }
+                        pendingYtId = null;
+                        isPlaying = true;
+                        startYtPolling();
+                        syncPlayerIcons();
+                        renderPlaylist();
+                    } catch (_) {
+                        isPlaying = false;
+                        syncPlayerIcons();
+                    }
+                    return;
+                }
+                if (window.YT && window.YT.Player) {
+                    if (!ytPlayer) createYouTubePlayer(videoId);
+                    return;
+                }
+                if (!ytApiRequested) {
+                    ytApiRequested = true;
+                    const prevReady = window.onYouTubeIframeAPIReady;
+                    window.onYouTubeIframeAPIReady = function () {
+                        if (typeof prevReady === 'function') prevReady();
+                        if (!ytPlayer) createYouTubePlayer(pendingYtId || videoId);
+                    };
+                    const tag = document.createElement('script');
+                    tag.src = 'https://www.youtube.com/iframe_api';
+                    tag.async = true;
+                    document.head.appendChild(tag);
+                }
+            }
+
             function playTrack(t) {
                 if (!t) return;
-                if (t.type === 'yt' && t.videoId) { window.open('https://www.youtube.com/watch?v=' + t.videoId, '_blank', 'noopener'); return; }
+                if (t.type === 'yt' && t.videoId) {
+                    playYouTubeAudio(t.videoId);
+                    return;
+                }
+                try { if (ytPlayer && ytReady && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (_) {}
+                stopYtPolling();
                 if (audioEl.src !== t.src) audioEl.src = t.src;
                 syncVolumeUI();
                 audioEl.play().then(function () { isPlaying = true; syncPlayerIcons(); renderPlaylist(); }).catch(function () { isPlaying = false; syncPlayerIcons(); renderPlaylist(); showToast('Không tải được file MP3'); });
-            }
-            function pickNextIndex(dir) {
-                if (!tracks.length) return -1;
-                if (state.shuffle && tracks.length > 1) {
-                    let next = currentTrack;
-                    for (let tries = 0; tries < 6 && next === currentTrack; tries++) {
-                        next = Math.floor(Math.random() * tracks.length);
-                    }
-                    return next;
-                }
-                return (currentTrack + dir + tracks.length) % tracks.length;
             }
             function selectTrack(idx, autoplay) {
                 if (!tracks.length) return;
@@ -2616,7 +3046,7 @@
                 playlistEl.innerHTML = '';
                 if (!tracks.length) {
                     const empty = document.createElement('div'); empty.className = 'playlist-empty';
-                    empty.innerHTML = '<i class="ri-music-2-line"></i><span>Danh sách trống — thêm link .mp3 hoặc tải file phía trên</span>';
+                    empty.innerHTML = '<i class="ri-music-2-line"></i><span>Danh sách trống — thêm link .mp3 phía trên</span>';
                     playlistEl.appendChild(empty);
                     return;
                 }
@@ -2625,15 +3055,7 @@
                     const isActive = idx === currentTrack;
                     row.className = 'song-item' + (isActive ? ' active' : '');
                     row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0');
-                    row.innerHTML =
-                        '<span class="song-item-index">' + String(idx + 1).padStart(2, '0') + '</span>' +
-                        '<img src="' + escHtml(t.cover || FALLBACK_COVER) + '" alt="" referrerpolicy="no-referrer">' +
-                        '<div class="song-item-info">' +
-                            '<div class="song-item-title">' + escHtml(t.title || 'Bài hát') + '</div>' +
-                            '<div class="song-item-artist">' + escHtml(t.author || 'GitHub MP3') + '</div>' +
-                        '</div>' +
-                        (isActive ? '<span class="song-item-tag">' + (isPlaying ? 'Đang phát' : 'Đã chọn') + '</span>' : '') +
-                        '<button class="song-del-btn" type="button" title="Xóa bài hát"><i class="ri-delete-bin-6-line"></i></button>';
+                    row.innerHTML = '<span class="song-item-index">' + String(idx + 1).padStart(2, '0') + '</span><img src="' + (t.cover || FALLBACK_COVER) + '" alt="" referrerpolicy="no-referrer"><div class="song-item-info"><div class="song-item-title">' + t.title + '</div><div class="song-item-artist">' + (t.author || 'GitHub MP3') + '</div></div>' + (isActive ? '<span class="song-item-tag">' + (isPlaying ? 'Đang phát' : 'Đã chọn') + '</span>' : '') + '<button class="song-del-btn" type="button" title="Xóa bài hát"><i class="ri-delete-bin-6-line"></i></button>';
                     row.addEventListener('click', function () { selectTrack(idx, true); });
                     row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTrack(idx, true); } });
                     row.querySelector('.song-del-btn').addEventListener('click', function (e) { e.stopPropagation(); removeTrack(idx, row); });
@@ -2644,59 +3066,65 @@
             function addQuickMp3OrOpenYt(raw) {
                 const url = String(raw || '').trim();
                 const ytId = extractYouTubeId(url);
-                if (ytId) { window.open('https://www.youtube.com/watch?v=' + ytId, '_blank', 'noopener'); showToast('Đã mở YouTube ra tab ngoài'); return true; }
+                if (ytId) {
+                    const existingIdx = tracks.findIndex(function (t) { return t && t.type === 'yt' && t.videoId === ytId; });
+                    if (existingIdx >= 0) {
+                        selectTrack(existingIdx, true);
+                        showToast('Đang phát âm thanh YouTube');
+                        return true;
+                    }
+                    const ytTrack = {
+                        type: 'yt',
+                        videoId: ytId,
+                        src: 'https://www.youtube.com/watch?v=' + ytId,
+                        title: 'Đang tải YouTube...',
+                        author: 'YouTube Audio',
+                        cover: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg'
+                    };
+                    tracks.unshift(ytTrack);
+                    currentTrack = 0; saveTracks(); selectTrack(0, true);
+                    fetchYouTubeMeta(ytId, ytTrack);
+                    AdminStudio.refreshStats();
+                    showToast('Đang phát âm thanh YouTube');
+                    return true;
+                }
                 if (!/^https?:\/\//i.test(url)) { showToast('Dán link .mp3 hoặc link YouTube hợp lệ'); return false; }
-                let title = 'GitHub MP3';
-                try { title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3'; } catch (_) {}
+                const title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3';
                 tracks.unshift({ type: 'audio', src: url, title: title, author: 'GitHub MP3', cover: FALLBACK_COVER });
                 currentTrack = 0; saveTracks(); selectTrack(0, true); AdminStudio.refreshStats(); showToast('Đã nạp MP3'); return true;
             }
 
             quickAudioPlayBtn.addEventListener('click', function () { if (addQuickMp3OrOpenYt(quickAudioInput.value)) { quickAudioInput.value = ''; syncQuickIcon(); } });
             quickAudioInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (addQuickMp3OrOpenYt(quickAudioInput.value)) { quickAudioInput.value = ''; syncQuickIcon(); } } });
-            playBtn.addEventListener('click', function () { const t = tracks[currentTrack]; if (!t) { showToast('Chưa có bài nhạc trong danh sách'); return; } if (isPlaying) { stopAudio(); syncPlayerIcons(); renderPlaylist(); } else playTrack(t); });
-            prevBtn.addEventListener('click', function () { selectTrack(pickNextIndex(-1), true); });
-            nextBtn.addEventListener('click', function () { selectTrack(pickNextIndex(1), true); });
-            shuffleBtn.addEventListener('click', function () {
-                state.shuffle = !state.shuffle; saveState(); syncPlayerIcons();
-                showToast(state.shuffle ? 'Đã bật phát ngẫu nhiên' : 'Đã tắt phát ngẫu nhiên');
-            });
-            repeatBtn.addEventListener('click', function () {
-                state.repeatOne = !state.repeatOne; saveState(); syncPlayerIcons();
-                showToast(state.repeatOne ? 'Đang lặp lại 1 bài' : 'Tắt lặp lại 1 bài');
-            });
+            playBtn.addEventListener('click', function () { const t = tracks[currentTrack]; if (!t) return; if (isPlaying) { stopAudio(); syncPlayerIcons(); renderPlaylist(); } else playTrack(t); });
+            prevBtn.addEventListener('click', function () { selectTrack(currentTrack - 1, true); });
+            nextBtn.addEventListener('click', function () { selectTrack(currentTrack + 1, true); });
+            repeatBtn.addEventListener('click', function () { state.repeatOne = !state.repeatOne; saveState(); syncPlayerIcons(); });
 
-            muteBtn.addEventListener('click', function (e) {
-                e.stopPropagation();
-                if (volumeCluster.classList.contains('collapsed')) {
-                    volumeCluster.classList.remove('collapsed');
-                    return;
-                }
-                if (isMuted) { isMuted = false; if (vol === 0) { vol = 0.6; state.volume = 0.6; saveState(); } }
-                else isMuted = true;
-                syncPlayerIcons();
-            });
+            muteBtn.addEventListener('click', function (e) { e.stopPropagation(); if (volumeCluster.classList.contains('collapsed')) volumeCluster.classList.remove('collapsed'); if (isMuted) { isMuted = false; if (vol === 0) { vol = 0.6; state.volume = 0.6; saveState(); } } else isMuted = true; syncPlayerIcons(); });
             document.addEventListener('click', function (e) { if (!volumeCluster.contains(e.target)) volumeCluster.classList.add('collapsed'); });
             volumeSlider.addEventListener('input', function () { const v = Number(volumeSlider.value) / 100; vol = v; isMuted = v === 0; state.volume = v; saveState(); syncVolumeUI(); });
 
             seekSlider.addEventListener('pointerdown', function () { isSeeking = true; });
-            seekSlider.addEventListener('pointerup', function () { isSeeking = false; });
-            seekSlider.addEventListener('pointercancel', function () { isSeeking = false; });
             seekSlider.addEventListener('input', function () { const dur = Number(seekSlider.max) || 100; curEl.textContent = fmt(Number(seekSlider.value)); seekSlider.style.setProperty('--seek-pct', (Number(seekSlider.value) / dur) * 100 + '%'); });
-            seekSlider.addEventListener('change', function () { const target = Number(seekSlider.value); if (audioEl.duration > 0) audioEl.currentTime = target; isSeeking = false; });
+            seekSlider.addEventListener('change', function () {
+                const target = Number(seekSlider.value);
+                const cur = tracks[currentTrack];
+                if (cur && cur.type === 'yt' && ytPlayer && ytReady && typeof ytPlayer.seekTo === 'function') {
+                    try { ytPlayer.seekTo(target, true); } catch (_) {}
+                } else if (audioEl.duration > 0) {
+                    audioEl.currentTime = target;
+                }
+                isSeeking = false;
+            });
 
             audioEl.addEventListener('timeupdate', function () { if (!isSeeking && audioEl.duration > 0) updateSeek(audioEl.currentTime, audioEl.duration); });
             audioEl.addEventListener('loadedmetadata', function () { if (audioEl.duration > 0) updateSeek(audioEl.currentTime, audioEl.duration); });
-            audioEl.addEventListener('ended', function () {
-                isPlaying = false;
-                if (state.repeatOne) playTrack(tracks[currentTrack]);
-                else if (tracks.length > 1) selectTrack(pickNextIndex(1), true);
-                else { syncPlayerIcons(); renderPlaylist(); }
-            });
+            audioEl.addEventListener('ended', function () { isPlaying = false; if (state.repeatOne) playTrack(tracks[currentTrack]); else if (tracks.length > 1) selectTrack(currentTrack + 1, true); else { syncPlayerIcons(); renderPlaylist(); } });
             audioEl.addEventListener('error', function () { isPlaying = false; syncPlayerIcons(); renderPlaylist(); showToast('Không tải được file MP3'); });
 
             /* ================================================================
-               8. ADMIN STUDIO CONTROLLER
+               8. BRAND NEW ADMIN STUDIO CONTROLLER (WRITTEN FROM SCRATCH)
                ================================================================ */
             const AdminStudio = (function () {
                 const backdrop = document.getElementById('admBackdrop');
@@ -2721,7 +3149,6 @@
                 let unlocked = false;
                 let failedCount = 0;
                 let lockUntil = 0;
-                let editingBankIdx = -1;
                 let factoryResetArmTimer = null;
                 let factoryResetArmed = false;
 
@@ -2737,9 +3164,7 @@
                 }
 
                 async function ensurePassHash() {
-                    if (!safeStorageGet(localStorage, PASS_KEY)) {
-                        safeStorageSet(localStorage, PASS_KEY, await hashPass(DEFAULT_PASS));
-                    }
+                    try { if (!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY, await hashPass(DEFAULT_PASS)); } catch (_) {}
                 }
                 ensurePassHash();
 
@@ -2790,21 +3215,13 @@
                     document.getElementById('admStatTracks').textContent = String(tracks.length);
                     document.getElementById('admStatBanks').textContent = String(banks.length);
                     let bytes = 0;
-                    [STATE_KEY, BANKS_KEY, PLAYLIST_KEY, PASS_KEY].forEach(function (k) {
-                        const v = safeStorageGet(localStorage, k);
-                        if (v) bytes += v.length * 2;
-                    });
+                    try {
+                        [STATE_KEY, BANKS_KEY, PLAYLIST_KEY, PASS_KEY].forEach(function (k) {
+                            const v = localStorage.getItem(k);
+                            if (v) bytes += v.length * 2;
+                        });
+                    } catch (_) {}
                     document.getElementById('admStatStorage').textContent = (bytes / 1024).toFixed(1) + ' KB';
-                }
-
-                function resetBankForm() {
-                    editingBankIdx = -1;
-                    document.getElementById('admBankFormLabel').textContent = 'Thêm tài khoản ngân hàng mới (Tự tạo mã VietQR)';
-                    document.getElementById('admAddBankBtn').innerHTML = '<i class="ri-add-circle-line"></i> Thêm ngân hàng';
-                    document.getElementById('admCancelBankEditBtn').style.display = 'none';
-                    document.getElementById('admBankStkInput').value = '';
-                    document.getElementById('admBankOwnerInput').value = '';
-                    document.getElementById('admBankContentInput').value = '';
                 }
 
                 function renderAdminBanks() {
@@ -2817,43 +3234,11 @@
                     }
                     banks.forEach(function (b, idx) {
                         const row = document.createElement('div');
-                        row.className = 'adm-bank-row' + (idx === editingBankIdx ? ' editing' : '');
-                        row.innerHTML =
-                            '<div class="adm-bank-row-meta">' +
-                                '<div class="adm-bank-row-title">' +
-                                    '<span class="adm-bank-pill" style="background:' + escHtml(b.badgeColor) + '">' + escHtml(b.badge) + '</span>' +
-                                    '<span>' + escHtml(b.stk) + '</span>' +
-                                '</div>' +
-                                '<div class="adm-bank-row-sub">' + escHtml(b.owner) + ' · ' + escHtml(b.content) + '</div>' +
-                            '</div>' +
-                            '<div class="adm-row-btns">' +
-                                '<button class="adm-mini-btn btn-edit-bank" type="button" title="Sửa ngân hàng"><i class="ri-edit-line"></i></button>' +
-                                '<button class="song-del-btn btn-del-bank" type="button" title="Xóa ngân hàng"><i class="ri-delete-bin-6-line"></i></button>' +
-                            '</div>';
-                        row.querySelector('.btn-edit-bank').addEventListener('click', function () {
-                            if (!unlocked) return;
-                            editingBankIdx = idx;
-                            const sel = document.getElementById('admBankPresetSelect');
-                            const matchVal = b.bankBin + '|' + b.badge + '|' + b.badgeColor;
-                            for (let i = 0; i < sel.options.length; i++) {
-                                if (sel.options[i].value.startsWith(b.bankBin + '|') || sel.options[i].value === matchVal) {
-                                    sel.selectedIndex = i;
-                                    break;
-                                }
-                            }
-                            document.getElementById('admBankStkInput').value = b.stk || '';
-                            document.getElementById('admBankOwnerInput').value = b.owner || '';
-                            document.getElementById('admBankContentInput').value = b.content || '';
-                            document.getElementById('admBankFormLabel').textContent = 'Đang chỉnh sửa: ' + b.badge;
-                            document.getElementById('admAddBankBtn').innerHTML = '<i class="ri-save-3-line"></i> Lưu thay đổi';
-                            document.getElementById('admCancelBankEditBtn').style.display = 'inline-flex';
-                            renderAdminBanks();
-                        });
-                        row.querySelector('.btn-del-bank').addEventListener('click', function () {
+                        row.className = 'adm-bank-row';
+                        row.innerHTML = '<div class="adm-bank-row-meta"><div class="adm-bank-row-title"><span class="adm-bank-pill" style="background:' + b.badgeColor + '">' + b.badge + '</span><span>' + b.stk + '</span></div><div class="adm-bank-row-sub">' + b.owner + ' · ' + b.content + '</div></div><button class="song-del-btn" type="button" title="Xóa ngân hàng"><i class="ri-delete-bin-6-line"></i></button>';
+                        row.querySelector('.song-del-btn').addEventListener('click', function () {
                             if (!unlocked) return;
                             const removed = banks.splice(idx, 1)[0];
-                            if (editingBankIdx === idx) resetBankForm();
-                            else if (editingBankIdx > idx) editingBankIdx -= 1;
                             saveBanks(); renderBanks(); renderAdminBanks(); refreshStats();
                             showToast('Đã xóa ' + removed.badge);
                         });
@@ -2922,7 +3307,6 @@
                     document.getElementById('admFxRainToggle').checked = !!state.fx.rain;
                     document.getElementById('admFxBokehToggle').checked = !!state.fx.bokeh;
                     document.getElementById('admFxChaseToggle').checked = !!state.fx.chase;
-                    document.getElementById('admShowBadgeToggle').checked = state.fx.showBadges !== false;
                     document.getElementById('admShowQuickAudioToggle').checked = !!state.fx.showQuickAudio;
                     document.getElementById('admShowBankToggle').checked = !!state.fx.showBanks;
                 }
@@ -2935,21 +3319,15 @@
                     }
                     document.getElementById('admNameInput').value = p.name || '';
                     document.getElementById('admLocInput').value = p.location || '';
-                    document.getElementById('admWeatherCitySelect').value = p.weatherCity || 'hcm';
                     document.getElementById('admHandleInput').value = p.handle || '';
                     document.getElementById('admStatusSubInput').value = p.statusSub || '';
                     document.getElementById('admStatusBadgeInput').value = p.statusBadge || '';
-                    document.getElementById('admFooterInput').value = p.footerText || '';
                     document.getElementById('admVerifiedToggle').checked = p.verified !== false;
                     document.getElementById('admStatusCardToggle').checked = p.showStatusCard !== false;
                     document.getElementById('admFbInput').value = p.fbUrl || '';
                     document.getElementById('admZaloInput').value = p.zaloUrl || '';
                     document.getElementById('admTiktokInput').value = p.tiktokUrl || '';
                     document.getElementById('admMessInput').value = p.messUrl || '';
-                    document.getElementById('admIgInput').value = p.igUrl || '';
-                    document.getElementById('admYtInput').value = p.ytUrl || '';
-                    document.getElementById('admTeleInput').value = p.teleUrl || '';
-                    document.getElementById('admGithubInput').value = p.githubUrl || '';
                     document.getElementById('admBioInput').value = (Array.isArray(p.bioLines) ? p.bioLines : []).join('\n');
                 }
 
@@ -2973,11 +3351,8 @@
                             volume: vol,
                             trackIndex: currentTrack,
                             repeatOne: !!state.repeatOne,
-                            shuffle: !!state.shuffle,
                             name: state.profile.name,
                             location: state.profile.location,
-                            weatherCity: state.profile.weatherCity,
-                            footerText: state.profile.footerText,
                             verified: state.profile.verified,
                             showStatusCard: state.profile.showStatusCard,
                             statusHandle: state.profile.handle,
@@ -2987,10 +3362,6 @@
                             zaloUrl: state.profile.zaloUrl,
                             tiktokUrl: state.profile.tiktokUrl,
                             messUrl: state.profile.messUrl,
-                            igUrl: state.profile.igUrl,
-                            ytUrl: state.profile.ytUrl,
-                            teleUrl: state.profile.teleUrl,
-                            githubUrl: state.profile.githubUrl,
                             bioLines: state.profile.bioLines
                         },
                         fx: state.fx,
@@ -2999,7 +3370,7 @@
                         customBg: Object.assign({}, state.customBg, String(state.customBg.src || '').startsWith('data:') ? { src: '' } : {}),
                         cover: Object.assign({}, state.cover, String(state.cover.src || '').startsWith('data:') ? { src: DEFAULT_COVER_URL } : {}),
                         banks: banks,
-                        tracks: tracks.filter(function (t) { return t && t.type !== 'yt' && !(t.type === 'audio' && String(t.src || '').startsWith('blob:')); })
+                        tracks: tracks.filter(function (t) { return t && (t.type === 'yt' ? !!t.videoId : !(String(t.src || '').startsWith('blob:'))); })
                     };
                 }
 
@@ -3008,10 +3379,9 @@
                     const m = cfg.meta || cfg;
                     const d = makeDefaultState();
                     if (m.theme) state.theme = m.theme;
-                    if (m.accent && Object.prototype.hasOwnProperty.call(ACCENT_MAP, m.accent)) state.accent = m.accent;
+                    if (m.accent && ACCENT_MAP.hasOwnProperty(m.accent)) state.accent = m.accent;
                     if (m.bg) state.bg = m.bg;
                     if (typeof m.repeatOne === 'boolean') state.repeatOne = m.repeatOne;
-                    if (typeof m.shuffle === 'boolean') state.shuffle = m.shuffle;
                     if (typeof m.volume === 'number') { state.volume = m.volume; vol = Math.min(Math.max(m.volume, 0), 1); isMuted = vol === 0; }
                     if (cfg.avatar) state.avatar = cfg.avatar;
                     if (cfg.frame) state.frame = Object.assign({}, d.frame, cfg.frame);
@@ -3022,8 +3392,6 @@
                     state.profile = Object.assign({}, state.profile, {
                         name: m.name || state.profile.name,
                         location: m.location || state.profile.location,
-                        weatherCity: m.weatherCity && WEATHER_CITIES[m.weatherCity] ? m.weatherCity : state.profile.weatherCity,
-                        footerText: typeof m.footerText === 'string' ? m.footerText : state.profile.footerText,
                         verified: typeof m.verified === 'boolean' ? m.verified : state.profile.verified,
                         showStatusCard: typeof m.showStatusCard === 'boolean' ? m.showStatusCard : state.profile.showStatusCard,
                         handle: m.statusHandle || state.profile.handle,
@@ -3033,16 +3401,12 @@
                         zaloUrl: typeof m.zaloUrl === 'string' ? m.zaloUrl : state.profile.zaloUrl,
                         tiktokUrl: typeof m.tiktokUrl === 'string' ? m.tiktokUrl : state.profile.tiktokUrl,
                         messUrl: typeof m.messUrl === 'string' ? m.messUrl : state.profile.messUrl,
-                        igUrl: typeof m.igUrl === 'string' ? m.igUrl : state.profile.igUrl,
-                        ytUrl: typeof m.ytUrl === 'string' ? m.ytUrl : state.profile.ytUrl,
-                        teleUrl: typeof m.teleUrl === 'string' ? m.teleUrl : state.profile.teleUrl,
-                        githubUrl: typeof m.githubUrl === 'string' ? m.githubUrl : state.profile.githubUrl,
                         bioLines: Array.isArray(m.bioLines) && m.bioLines.length ? m.bioLines : state.profile.bioLines
                     });
 
                     if (Array.isArray(cfg.banks)) { banks = cfg.banks.slice(); saveBanks(); renderBanks(); }
                     if (Array.isArray(cfg.tracks)) {
-                        const clean = cfg.tracks.filter(function (t) { return t && t.type !== 'yt'; });
+                        const clean = cfg.tracks.filter(function (t) { return t && (t.src || t.videoId); });
                         if (clean.length) {
                             tracks = clean.slice(); saveTracks();
                             currentTrack = Math.min(Math.max(Number(m.trackIndex) || 0, 0), tracks.length - 1);
@@ -3056,12 +3420,12 @@
                     applyFrameUI();
                     applyCoverUI();
                     applyThemeAndFxUI();
-                    WeatherModule.refresh();
                     syncPlayerIcons();
                     syncAllForms();
                     return true;
                 }
 
+                /* Helper for image file upload */
                 function bindFileUpload(btnId, inputId, onDataUrl) {
                     const btn = document.getElementById(btnId);
                     const inp = document.getElementById(inputId);
@@ -3079,12 +3443,7 @@
                 openBtn.addEventListener('click', openModal);
                 closeBtn.addEventListener('click', closeModal);
                 backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeModal(); });
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') {
-                        if (qrModal.classList.contains('open')) qrModal.classList.remove('open');
-                        else if (backdrop.classList.contains('open')) closeModal();
-                    }
-                });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal(); });
 
                 lockBtn.addEventListener('click', function () {
                     unlocked = false;
@@ -3116,7 +3475,7 @@
                         return;
                     }
                     await ensurePassHash();
-                    const stored = safeStorageGet(localStorage, PASS_KEY) || '';
+                    const stored = localStorage.getItem(PASS_KEY) || '';
                     const given = await hashPass(passInput.value);
                     if (given === stored) {
                         unlocked = true; failedCount = 0; gateErr.textContent = '';
@@ -3157,14 +3516,6 @@
                     showToast('Đã đặt lại AVT mặc định');
                 });
 
-                document.getElementById('admWeatherCitySelect').addEventListener('change', function (e) {
-                    if (!unlocked) return;
-                    state.profile.weatherCity = e.target.value;
-                    saveState();
-                    WeatherModule.refresh();
-                    showToast('Đã đổi khu vực thời tiết');
-                });
-
                 document.getElementById('admVerifiedToggle').addEventListener('change', function (e) {
                     if (!unlocked) return;
                     state.profile.verified = e.target.checked; saveState(); applyProfileUI(false);
@@ -3179,27 +3530,21 @@
                     const bioArr = document.getElementById('admBioInput').value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
                     state.profile.name = document.getElementById('admNameInput').value.trim() || 'Văn Bắc';
                     state.profile.location = document.getElementById('admLocInput').value.trim() || 'Việt Nam';
-                    state.profile.weatherCity = document.getElementById('admWeatherCitySelect').value || 'hcm';
                     state.profile.handle = document.getElementById('admHandleInput').value.trim() || 'vbazz';
                     state.profile.statusSub = document.getElementById('admStatusSubInput').value.trim() || 'Đang hoạt động';
                     state.profile.statusBadge = document.getElementById('admStatusBadgeInput').value.trim() || '24/7';
-                    state.profile.footerText = document.getElementById('admFooterInput').value.trim();
                     state.profile.fbUrl = document.getElementById('admFbInput').value.trim();
                     state.profile.zaloUrl = document.getElementById('admZaloInput').value.trim();
                     state.profile.tiktokUrl = document.getElementById('admTiktokInput').value.trim();
                     state.profile.messUrl = document.getElementById('admMessInput').value.trim();
-                    state.profile.igUrl = document.getElementById('admIgInput').value.trim();
-                    state.profile.ytUrl = document.getElementById('admYtInput').value.trim();
-                    state.profile.teleUrl = document.getElementById('admTeleInput').value.trim();
-                    state.profile.githubUrl = document.getElementById('admGithubInput').value.trim();
                     if (bioArr.length) state.profile.bioLines = bioArr;
-                    saveState(); applyProfileUI(true); WeatherModule.refresh();
+                    saveState(); applyProfileUI(true);
                     showToast('Đã lưu thông tin hồ sơ');
                 });
                 document.getElementById('admResetProfileBtn').addEventListener('click', function () {
                     if (!unlocked) return;
                     state.profile = makeDefaultState().profile;
-                    saveState(); applyProfileUI(true); WeatherModule.refresh(); syncProfileControls();
+                    saveState(); applyProfileUI(true); syncProfileControls();
                     showToast('Đã đặt lại thông tin hồ sơ mặc định');
                 });
 
@@ -3263,6 +3608,7 @@
                     });
                 });
 
+                // Cover Banner Controls
                 bindFileUpload('admCoverUploadBtn', 'admCoverFileInput', function (dataUrl) {
                     state.cover.src = dataUrl; saveState(); applyCoverUI(); syncCoverControls();
                     showToast('Đã cập nhật ảnh bìa');
@@ -3329,7 +3675,6 @@
                 document.getElementById('admFxRainToggle').addEventListener('change', function (e) { state.fx.rain = e.target.checked; saveState(); applyThemeAndFxUI(); });
                 document.getElementById('admFxBokehToggle').addEventListener('change', function (e) { state.fx.bokeh = e.target.checked; saveState(); applyThemeAndFxUI(); });
                 document.getElementById('admFxChaseToggle').addEventListener('change', function (e) { state.fx.chase = e.target.checked; saveState(); applyThemeAndFxUI(); });
-                document.getElementById('admShowBadgeToggle').addEventListener('change', function (e) { state.fx.showBadges = e.target.checked; saveState(); applyThemeAndFxUI(); });
                 document.getElementById('admShowQuickAudioToggle').addEventListener('change', function (e) { state.fx.showQuickAudio = e.target.checked; saveState(); applyThemeAndFxUI(); });
                 document.getElementById('admShowBankToggle').addEventListener('change', function (e) { state.fx.showBanks = e.target.checked; saveState(); applyThemeAndFxUI(); });
 
@@ -3341,66 +3686,43 @@
                     const owner = document.getElementById('admBankOwnerInput').value.trim().toUpperCase();
                     const content = document.getElementById('admBankContentInput').value.trim() || 'DONATE';
                     if (!stk || !owner) { showToast('Nhập đủ Số tài khoản và Tên chủ TK'); return; }
-                    const entry = { bankBin: parts[0], badge: parts[1], badgeColor: parts[2], stk: stk, owner: owner, content: content };
-                    if (editingBankIdx >= 0 && editingBankIdx < banks.length) {
-                        banks[editingBankIdx] = entry;
-                        showToast('Đã cập nhật ' + parts[1]);
-                    } else {
-                        banks.push(entry);
-                        showToast('Đã thêm ' + parts[1] + ' (tự tạo VietQR)');
-                    }
-                    resetBankForm();
+                    banks.push({ bankBin: parts[0], badge: parts[1], badgeColor: parts[2], stk: stk, owner: owner, content: content });
                     saveBanks(); renderBanks(); renderAdminBanks(); refreshStats();
-                });
-
-                document.getElementById('admCancelBankEditBtn').addEventListener('click', function () {
-                    resetBankForm();
-                    renderAdminBanks();
-                });
-
-                document.getElementById('admResetBanksBtn').addEventListener('click', function () {
-                    if (!unlocked) return;
-                    banks = JSON.parse(JSON.stringify(DEFAULT_BANKS));
-                    resetBankForm();
-                    saveBanks(); renderBanks(); renderAdminBanks(); refreshStats();
-                    showToast('Đã khôi phục ngân hàng mặc định');
+                    document.getElementById('admBankStkInput').value = '';
+                    document.getElementById('admBankOwnerInput').value = '';
+                    document.getElementById('admBankContentInput').value = '';
+                    showToast('Đã thêm ' + parts[1] + ' (tự tạo VietQR)');
                 });
 
                 document.getElementById('admTrackAddBtn').addEventListener('click', function () {
                     if (!unlocked) return;
                     const url = document.getElementById('admTrackUrlInput').value.trim();
                     const customTitle = document.getElementById('admTrackTitleInput').value.trim();
-                    if (!/^https?:\/\//i.test(url)) { showToast('Dán link .mp3 hợp lệ (https://...)'); return; }
-                    let autoTitle = 'MP3 Track';
-                    try { autoTitle = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'MP3 Track'; } catch (_) {}
+                    const ytId = extractYouTubeId(url);
+                    if (ytId) {
+                        const ytTrack = {
+                            type: 'yt',
+                            videoId: ytId,
+                            src: 'https://www.youtube.com/watch?v=' + ytId,
+                            title: customTitle || 'Đang tải YouTube...',
+                            author: 'YouTube Audio',
+                            cover: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg'
+                        };
+                        tracks.push(ytTrack);
+                        currentTrack = tracks.length - 1; saveTracks(); selectTrack(currentTrack, true); refreshStats();
+                        if (!customTitle) fetchYouTubeMeta(ytId, ytTrack);
+                        document.getElementById('admTrackTitleInput').value = '';
+                        document.getElementById('admTrackUrlInput').value = '';
+                        showToast('Đã thêm âm thanh YouTube');
+                        return;
+                    }
+                    if (!/^https?:\/\//i.test(url)) { showToast('Dán link .mp3 hoặc link YouTube hợp lệ'); return; }
+                    const autoTitle = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'MP3 Track';
                     tracks.push({ type: 'audio', src: url, title: customTitle || autoTitle, author: 'GitHub MP3', cover: FALLBACK_COVER });
                     currentTrack = tracks.length - 1; saveTracks(); selectTrack(currentTrack, true); refreshStats();
                     document.getElementById('admTrackTitleInput').value = '';
                     document.getElementById('admTrackUrlInput').value = '';
                     showToast('Đã thêm bài hát mới');
-                });
-
-                const trackFileInput = document.getElementById('admTrackFileInput');
-                document.getElementById('admTrackUploadBtn').addEventListener('click', function () { if (unlocked) trackFileInput.click(); });
-                trackFileInput.addEventListener('change', function () {
-                    const f = trackFileInput.files && trackFileInput.files[0]; if (!f) return;
-                    const blobUrl = URL.createObjectURL(f);
-                    const customTitle = document.getElementById('admTrackTitleInput').value.trim();
-                    const cleanName = f.name.replace(/\.[^/.]+$/, '') || 'Nhạc từ máy';
-                    tracks.push({ type: 'audio', src: blobUrl, title: customTitle || cleanName, author: 'File trên máy (tạm)', cover: FALLBACK_COVER });
-                    currentTrack = tracks.length - 1;
-                    selectTrack(currentTrack, true); refreshStats();
-                    document.getElementById('admTrackTitleInput').value = '';
-                    trackFileInput.value = '';
-                    showToast('Đã nạp file nhạc từ thiết bị');
-                });
-
-                document.getElementById('admResetTracksBtn').addEventListener('click', function () {
-                    if (!unlocked) return;
-                    tracks = DEFAULT_TRACKS.slice();
-                    currentTrack = 0;
-                    saveTracks(); selectTrack(0, false); refreshStats();
-                    showToast('Đã khôi phục danh sách nhạc gốc');
                 });
 
                 /* ---- TAB 5: System, Import/Export, Password, Factory Reset ---- */
@@ -3440,13 +3762,13 @@
                     const inp = document.getElementById('admNewPassInput');
                     const val = inp.value.trim();
                     if (val.length < 4) { showToast('Mật khẩu mới tối thiểu 4 ký tự'); return; }
-                    safeStorageSet(localStorage, PASS_KEY, await hashPass(val));
+                    localStorage.setItem(PASS_KEY, await hashPass(val));
                     inp.value = '';
                     showToast('Đã đổi mật khẩu Admin thành công');
                 });
                 document.getElementById('admResetPassBtn').addEventListener('click', async function () {
                     if (!unlocked) return;
-                    safeStorageSet(localStorage, PASS_KEY, await hashPass(DEFAULT_PASS));
+                    localStorage.setItem(PASS_KEY, await hashPass(DEFAULT_PASS));
                     document.getElementById('admNewPassInput').value = '';
                     showToast('Đã đặt lại mật khẩu về mặc định');
                 });
@@ -3472,13 +3794,9 @@
                     banks = JSON.parse(JSON.stringify(DEFAULT_BANKS));
                     tracks = DEFAULT_TRACKS.slice();
                     currentTrack = 0; vol = 1; isMuted = false;
-                    resetBankForm();
                     stopAudio();
-                    safeStorageRemove(localStorage, STATE_KEY);
-                    safeStorageRemove(localStorage, BANKS_KEY);
-                    safeStorageRemove(localStorage, PLAYLIST_KEY);
+                    try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(BANKS_KEY); localStorage.removeItem(PLAYLIST_KEY); } catch (_) {}
                     applyProfileUI(true); applyAvatarUI(); applyFrameUI(); applyCoverUI(); applyThemeAndFxUI();
-                    WeatherModule.refresh();
                     renderBanks(); renderPlaylist(); applyTrackHeader(tracks[0]); syncPlayerIcons(); syncAllForms();
                     showToast('Đã khôi phục toàn bộ trang về mặc định');
                 });
